@@ -20,11 +20,12 @@ Phase 2 — Arabic overlay generation and render pipeline validation. Production
 - Arabic overlay generator using Pillow RAQM for Arabic shaping and RTL layout, centered transparent PNG, word-boundary wrapping, and overflow rejection. The previous manual reshaper/bidi pass was visually inspected and replaced after line order was found wrong.
 - CI unit tests and Git SHA-256 checkout setup.
 - Latest verified sample render passed in GitHub Actions run 49176417434 on commit 07308762e159c90a0e471b2c236468ec9dcdfca61240274ec8c5bae49aaa917d. All 14 unit tests passed; official Amiri font and OFL licence downloaded during CI; Arabic PNG generated and uploaded. The downloaded PNG was opened and visually inspected: line order now follows Arabic reading order.
-- Source/licence review documented in docs/ASSET_SOURCES.md and docs/RECITER_RESEARCH.md. Pexels and Pixabay are documented as candidate motion-background sources under their respective platform licences; no individual clip has been selected or imported.
+- Source/licence review documented in docs/ASSET_SOURCES.md and docs/RECITER_RESEARCH.md. Two exact vertical Pexels motion clips are now documented as candidates (ocean aerial and forest waterfall); neither has been downloaded or imported.
+- A 27-second Qunut dua recording on Wikimedia Commons marked CC0 1.0 is documented as a provisional second-voice lead. Its actual reciter is unnamed and its audio/text have not been verified, so it is not approved or counted as a second identified reciter.
 
 ## Not implemented / not verified
 - No actual dua recitation audio or licensed motion background has been imported; catalogues remain empty.
-- Only one source-level-cleared dua reciter is identified: Muhammad Jumah via OpenDua CC BY 4.0 (249 tracks/230 entries, one voice). No second distinct dua reciter is approved.
+- One source-level-cleared and identified dua reciter: Muhammad Jumah via OpenDua CC BY 4.0 (249 tracks/230 entries, one voice). A Qunut recording is a promising CC0 dua-specific lead, but remains pending listening, word-for-word text verification and identification of the actual voice; it is not yet an approved second reciter.
 - No real FFmpeg video render or sample-level audio comparison has been completed.
 - Telegram bot/delivery, deduplication, and daily scheduling are not implemented.
 - No production workflow, Telegram secrets/bot, or daily schedule is configured.
