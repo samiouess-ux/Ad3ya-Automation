@@ -38,3 +38,11 @@ Do not enable the daily schedule until an end-to-end test verifies content/sourc
 
 ## Orchestration rule
 Record each actual change and test in DEVELOPMENT_LOG.md. Never report a change or test as successful unless the tool/run result confirms it.
+
+
+## New source lead — Athkar API (2026-12-14)
+- Official documentation confirms a free, no-key API with recorded adhkar audio, reader identifiers, and structured references: https://athkar.thkee.com/en/ .
+- The documented example identifies Hamad Al-Durayhim; `GET /v1/readers` is the documented way to retrieve the full voice list. The full live list and actual API responses have not yet been verified in this run.
+- Provider states recordings were trimmed and loudness-matched; one sample must be listened to for complete wording and preserved natural pauses before acceptance.
+- API is beta; only `published` entries with independently checked Quran/hadith references may be considered.
+- Status: promising technical source, not yet approved for production. No audio downloaded/imported and no reciter added to the catalogue. OpenDua/Muhammad Jumah remains the only approved-at-source candidate pending individual track review.
