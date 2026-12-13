@@ -21,11 +21,12 @@ Phase 2 — Arabic overlay generation and render pipeline validation. Muhammad J
 - CI unit tests and Git SHA-256 checkout setup.
 - Latest verified sample render passed in GitHub Actions run 49176417434 on commit 07308762e159c90a0e471b2c236468ec9dcdfca61240274ec8c5bae49aaa917d. All 14 unit tests passed; official Amiri font and OFL licence downloaded during CI; Arabic PNG generated and uploaded. The downloaded PNG was opened and visually inspected: line order now follows Arabic reading order.
 - Source/licence review documented in docs/ASSET_SOURCES.md and docs/RECITER_RESEARCH.md. Two exact vertical Pexels motion clips are documented as candidates; neither has been downloaded or imported.
-- User listened to the OpenDua Muhammad Jumah sample and approved the voice quality for the project on 2026-12-14. This is the initial reciter selection, subject to per-track content/audio review and proper attribution.
+- User approved Muhammad Jumah's voice quality and, separately, listened to and approved the exact OD-113 track on 2026-12-14. OpenDua CC BY 4.0 attribution is documented.
 
 ## Not implemented / not verified
-- No actual dua recitation audio or licensed motion background has been imported; catalogues remain empty.
-- OpenDua has 249 MP3 recordings for 230 recitable entries, all by Muhammad Jumah, under CC BY 4.0. The user-approved sample establishes voice preference, not approval of every track.
+- First dua metadata is now recorded in `data/duas/catalog.json`: Hisn al-Muslim no. 113 (sleep-fright supplication), with verified text/source references and the OpenDua OD-113 audio URL.
+- The user listened to the exact OD-113 Muhammad Jumah recording and approved its sound quality on 2026-12-14. The MP3 itself has not yet been downloaded into the repository; no local hash or measured duration is recorded. No motion background has been imported.
+- OpenDua has 249 MP3 recordings for 230 recitable entries, all by Muhammad Jumah, under CC BY 4.0. Only OD-113 has been individually selected and user-auditioned so far; approval does not extend to other tracks.
 - The Wikimedia Commons Qunut recording from PeaceSeekers was rejected after the user listened and confirmed it is not a proper reciter/recitation for this project.
 - OpenAthan's short AlAdhan dua lead is not approved: actual reciter is unidentified and the documented permission basis does not clearly cover video/social-media use or potential monetization.
 - Masmaa CC0 supplication field recordings are ambient public loudspeaker soundscapes, not suitable solo reciter performances.
