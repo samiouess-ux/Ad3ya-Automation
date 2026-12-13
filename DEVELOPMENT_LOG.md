@@ -119,3 +119,9 @@
 - Added docs/DUA_LIBRARY.md with the pinned dataset URL, source/licence credit, bulk-intake mapping requirements, and strict per-entry reference/audio review gates.
 - Updated README.md and PROJECT_STATUS.md to distinguish a verified source inventory from an imported/approved production catalogue.
 - The complete JSON snapshot has not been imported; no claim is made that 267 entries are production-ready. OD-113 remains the only individually auditioned recording. No video, Telegram, schedule, or production workflow was enabled.
+
+
+## 2026-12-14 — Automated bulk source import prepared
+- Added `.github/workflows/import-opendua-catalogue.yml` on main. It downloads the pinned official OpenDua v0.0.5 JSON, checks the expected inventory (132 chapters, 267 entries, 262 unique dua IDs, 249 recordings), rejects duplicate entry IDs, and commits the complete raw source snapshot to `data/sources/opendua-v0.0.5.json`.
+- The workflow definition is committed (commit 46bfb118950f3947515ccfb6d8977d9b915fe905071f3f65349b22e428cd504a). The GitHub connector has not yet returned a workflow run for that commit; therefore the downloaded snapshot and validation are pending and are not claimed as complete.
+- No production catalogue promotion, video render, Telegram integration, or schedule was enabled.
