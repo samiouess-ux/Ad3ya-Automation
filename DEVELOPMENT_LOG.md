@@ -143,3 +143,9 @@
 - Re-fetched and parsed the committed review file. Structural checks passed: 267 entries, 262 canonical duas, 249 recording occurrences, all review gates pending, and 261 dua records linked to entries.
 - Audit findings retained for review: 230 invocation entries, 21 instruction entries, 16 narration entries; no entry or dua has a populated references array; `sourceReference` values are collection locators, not verified hadith citations. Canonical `dua-000239` is currently unlinked. The 249 recording occurrences contain 248 unique recording IDs because one ID is referenced twice.
 - Updated README, PROJECT_STATUS, and DUA_LIBRARY documentation to distinguish the imported source/review queue from production-approved content. OD-113 remains the only individually user-auditioned recording. No production schedule, Telegram delivery, or publishing was enabled.
+
+
+## 2026-12-14 — Dua topic index added
+- Generated `data/review/TOPIC_INDEX.md` from the committed OpenDua review queue. It indexes all 267 entries under 19 topic tags and includes entry IDs, titles, entry types, chapter IDs, and source locators. All 267 entries have at least one tag; entries can appear in multiple topics.
+- Added explicit review guidance: topic labels/source locators are not proof of religious attribution; Qur'anic items require surah/ayah checks, hadith items require identifiable references, and audio audition is a separate gate.
+- Confirmed this is navigation only. No source/text/audio status was changed, no dua was promoted, and `production_eligible` remains false throughout the review queue.
