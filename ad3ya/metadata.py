@@ -16,7 +16,8 @@ def validate_publish_metadata(caption: str, hashtags: list[str], width: int, hei
         errors.append("hashtags must be valid single-token hashtags")
     if len(set(hashtags)) != len(hashtags):
         errors.append("hashtags must be unique")
-    if width <= 0 or height <= 0 or width * 9 != height * 16:
+    # 9:16 means width / height == 9 / 16.
+    if width <= 0 or height <= 0 or width * 16 != height * 9:
         errors.append("video must use a 9:16 aspect ratio")
     if has_music:
         errors.append("music is not allowed")
