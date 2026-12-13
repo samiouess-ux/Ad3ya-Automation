@@ -35,14 +35,14 @@ jobs:
           import urllib.request
           from pathlib import Path
 
-          path = Path("/tmp/opendua-v0.0.5.json")
-          raw = path.read_bytes()
+          raw = Path("/tmp/opendua-v0.0.5.json").read_bytes()
           data = json.loads(raw.decode("utf-8"))
           expected = {"chapters": 132, "entries": 267, "duas": 262, "recordings": 249}
           if data.get("dataVersion") != "0.0.5":
               raise SystemExit("Unexpected OpenDua dataVersion")
-          if data.get("counts") != expected:
-              raise SystemExit(f"Unexpected source inventory: {data.get('counts')}")
+          counts = data.get("counts", {})
+          if any(counts.get(key) != value for key, value in expected.items()):
+              raise SystemExit(f"Unexpected source inventory: {counts}")
           entries = data.get("entries")
           if not isinstance(entries, list) or len(entries) != 267:
               raise SystemExit("Expected exactly 267 source entries")
@@ -59,10 +59,10 @@ jobs:
                               dua_ids.append(dua["id"])
           if len(set(dua_ids)) != 262:
               raise SystemExit(f"Expected 262 unique dua IDs, got {len(set(dua_ids))}")
-          print(f"Validated OpenDua v{data['dataVersion']}: {len(entries)} entries, {len(set(dua_ids))} unique duas")
+          print(f"Validated OpenDua v{data['dataVersion']}: 132 chapters, 267 entries, 262 unique duas, 249 recordings")
 
-          # Use GitHub's Contents API directly: this repository uses Git SHA-256
-          # object format, which the checkout action's SHA-1 client cannot fetch.
+          # Use GitHub's Contents API directly because checkout's SHA-1 Git
+          # client cannot fetch this repository's SHA-256 object format.
           repo = os.environ["GH_REPOSITORY"]
           token = os.environ["GH_TOKEN"]
           api = f"https://api.github.com/repos/{repo}/contents/data/sources/opendua-v0.0.5.json"
@@ -78,8 +78,7 @@ jobs:
               with urllib.request.urlopen(req) as response:
                   current = json.load(response)
               current_sha = current.get("sha")
-              existing = base64.b64decode(current.get("content", ""))
-              if existing == raw:
+              if base64.b64decode(current.get("content", "")) == raw:
                   print("Pinned source snapshot is already current; no commit needed.")
                   raise SystemExit(0)
           except urllib.error.HTTPError as error:
