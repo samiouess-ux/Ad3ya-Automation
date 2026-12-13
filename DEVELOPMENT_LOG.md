@@ -8,3 +8,10 @@
 - Next: document the initial architecture, then build and test each pipeline stage independently before enabling scheduling.
 
 - Added `docs/INITIAL_ARCHITECTURE.md` with the proposed content-to-Telegram pipeline, licensing checks, audio-preservation rules, validation gates, and initial folder layout.
+
+## 2026-12-13 — Phase 1 foundation
+- Added a standard-library catalogue validator for dua attribution/source requirements, human-only audio, preservation rules, and explicit reuse permissions for audio/visual assets.
+- Added empty JSON catalogues for duas, reciters, and scenes; left them empty rather than inventing religious content or using unverified recordings/visuals.
+- Added unit tests and a GitHub Actions test workflow; the first workflow run was observed as `in_progress` and has not yet been reported as passing.
+- Expanded README with project constraints and local test command.
+- No Telegram bot, secrets, renderer, publishing, or daily schedule was configured.
