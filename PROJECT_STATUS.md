@@ -58,3 +58,9 @@ Record each actual change and test in DEVELOPMENT_LOG.md. Never report a change 
 - Added `data/review/SOURCE_CHECK_BATCH_01.md` for the first four waking-up entries. Candidate references were located for all four: Hisn al-Muslim 1, Sunan Ibn Majah 3878, the At-Tirmidhi waking remembrance, and Qur'an Āl `Imrān 3:190–200.
 - Key context captured: entry 2 is specifically about waking during the night; entry 4 is a Qur'anic passage whose hadith context concerns recitation of the final verses, not a separately worded prophetic dua.
 - This is preliminary reference research only. Exact Arabic/variant checks, translation review, and audio audition remain pending for all four; no review status changed and no item became production eligible.
+
+
+## Morning/evening source review batch 02 (2026-12-14)
+- Added `data/review/SOURCE_CHECK_BATCH_02.md` covering OpenDua entries 75–86 (12 records). Located candidate Qur'anic references for Ayat al-Kursi and the three Quls, plus Hisn al-Muslim/Hadith source trails for the remaining adhkar.
+- Recorded key content constraints: preserve separate surah boundaries and three-times recitation for entry 76; handle morning/evening wording substitutions for entries 77, 78, 80, and 81; retain explicit source/verifier attribution for hadith gradings.
+- All 12 remain pending for exact Arabic/variant verification, translation review, and individual audio audition. No queue statuses changed; none are production eligible.
