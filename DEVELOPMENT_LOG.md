@@ -66,3 +66,10 @@
 - The user listened to the sent recording and confirmed it is not a proper reciter/recitation suitable for the project.
 - Rejected the recording. It must not be imported, added to the reciter catalogue, or counted as a second voice. The related Qunut Nazilah file from the same uploader is not accepted either.
 - Updated the research register and project status to reflect the user's direct listening feedback. No audio was imported; no catalogue, production schedule, Telegram integration, or other project was changed.
+
+## 2026-12-14 — Additional dua-audio lead screening
+- Rechecked OpenAthan's audio-rights register. Its supplied 21.45-second AlAdhan/Islamic Network dua recording has no independently identified reciter or exact upstream variant; the recorded permission basis is limited to bundling in a free app without ads or in-app purchases. It does not clearly cover social-video distribution or potential monetization. Not approved.
+- Read the linked Islamic Network forum clarification: platform-side permission does not transfer copyright owned by individual reciters. No blanket clearance for this project's video use was established.
+- Screened Masmaa archive results: CC0 devotional supplication recordings are described as public loudspeaker/field soundscapes, not clean identified solo recitations. Not suitable for the required reciter voice.
+- Reaffirmed the Qunut file rejection based on the user's listening feedback. Muhammad Jumah remains the only identified, source-level-cleared dua reciter.
+- Updated docs/RECITER_RESEARCH.md and PROJECT_STATUS.md. No audio was downloaded or imported; no catalogue, renderer, Telegram integration, or production schedule was changed.
