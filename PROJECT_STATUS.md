@@ -52,3 +52,9 @@ Record each actual change and test in DEVELOPMENT_LOG.md. Never report a change 
 - Added `data/review/TOPIC_INDEX.md`, a navigation index covering all 267 entries across the 19 OpenDua topic tags. Every entry is represented; entries may appear in multiple topics.
 - The index is explicitly non-authoritative: topic placement and OpenDua source locators do not verify Qur'anic/hadith attribution, authenticity, Arabic wording, translation, or audio. All review states remain pending and production eligibility remains false.
 - Next review work must verify each candidate against an identifiable Qur'anic reference or hadith source, then separately audition the exact recording. No bulk auto-approval.
+
+
+## Preliminary source review (2026-12-14)
+- Added `data/review/SOURCE_CHECK_BATCH_01.md` for the first four waking-up entries. Candidate references were located for all four: Hisn al-Muslim 1, Sunan Ibn Majah 3878, the At-Tirmidhi waking remembrance, and Qur'an Āl `Imrān 3:190–200.
+- Key context captured: entry 2 is specifically about waking during the night; entry 4 is a Qur'anic passage whose hadith context concerns recitation of the final verses, not a separately worded prophetic dua.
+- This is preliminary reference research only. Exact Arabic/variant checks, translation review, and audio audition remain pending for all four; no review status changed and no item became production eligible.
