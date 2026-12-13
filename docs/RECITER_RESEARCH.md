@@ -86,3 +86,11 @@ Only one source-level-cleared and identified dua reciter has been found: Muhamma
 - This is a genuinely different named voice from Muhammad Jumah and Hamad Al-Durayhim, and is a promising voice-quality candidate. However, no public licence authorizing copying, editing, rehosting, or placing the recording into monetizable TikTok/YouTube videos was found. Public availability and free listening are not redistribution rights.
 - Decision: do not download/import, cut into per-dua clips, or use in production. Do not count as an approved second reciter. Keep as an unapproved candidate unless the publisher provides an explicit reuse licence or a verified open-licensed release is located.
 - No contact was made and no permission request was sent. This research does not change the approved catalogue: Muhammad Jumah remains the only source-level-cleared dua reciter; individual audio/text pairs still require review.
+
+
+## User voice-quality selection — 2026-12-14
+- The user listened to an OpenDua sample attributed to Muhammad Jumah and explicitly approved the voice quality for the project.
+- Decision: start the project with Muhammad Jumah as the first selected reciter. The approval concerns the voice quality and does not automatically approve every one of the 249 tracks.
+- The OpenDua audio release remains licensed CC BY 4.0 for redistribution, adaptation/setting to picture, and commercial use, with the required credit: "Recitation by Muhammad Jumah for OpenDua." Include the licence link and do not imply endorsement.
+- Next import gate: choose one actual dua track, independently verify the Arabic text and its Quran/Sunnah reference, listen/check completeness and natural pauses, record exact source URL, duration and SHA-256, then add only that reviewed file to the catalogue.
+- Do not enable daily production yet. Continue adding additional well-known reciters only when the voice is suitable and the exact audio rights cover video reuse.
