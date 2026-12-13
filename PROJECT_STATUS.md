@@ -53,3 +53,9 @@ Record each actual change and test in DEVELOPMENT_LOG.md. Never report a change 
 - Result: zero entries pass the minimum published + referenced + audio gate. Athkar is not approved for project content or production yet.
 - A direct sample URL is documented only for voice-quality audition; it is not approved for use: https://athkar-audio.thkeecdn.com/hamad-aldurayhim/3.924d0f5e.m4a .
 - Read-only probe workflow and JSON artifact are available. No audio was imported, no reciter was added, and daily production remains disabled.
+
+
+## Additional dua-reciter lead — Yahya Hawwa (2026-12-14)
+- Found a full Hisn al-Muslim Arabic audio production attributed to Hafiz Shaykh Yahya Hawwa and published by Angelwing. This is a distinct voice from Muhammad Jumah and Hamad Al-Durayhim.
+- Reuse rights for TikTok/YouTube video adaptation and redistribution were not established; available pages ask users to support the publisher. It remains an unapproved lead and must not be imported or used.
+- No contact was made. Production remains disabled; only Muhammad Jumah remains source-level-cleared, pending individual track review.
