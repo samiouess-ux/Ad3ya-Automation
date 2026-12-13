@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "sunnah_sleep_fright_001",
+    "type": "sunnah",
+    "title_ar": "دعاء الفزع في النوم ومن بُلِيَ بالوحشة",
+    "text_ar": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
+    "source": "Hisn al-Muslim no. 113; Sunan Abi Dawud 3893; Jami' al-Tirmidhi 3528; Sahih al-Tirmidhi 3/171",
+    "source_url": "https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Hisn_Almuslim1436.pdf#page=78",
+    "attribution_verified": true,
+    "reciter": "Muhammad Jumah",
+    "audio_source_url": "https://audio.opendua.org/hisn/v0.0.3/OD-113.mp3",
+    "audio_license": "CC BY 4.0",
+    "audio_credit": "Recitation by Muhammad Jumah for OpenDua.",
+    "audio_license_url": "https://opendua.org/licence/audio",
+    "audio_review": "User listened to OD-113 and approved the recitation quality on 2026-12-14; file not yet downloaded into repository or hashed."
+  }
+]
