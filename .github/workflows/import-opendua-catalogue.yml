@@ -49,16 +49,12 @@ jobs:
           ids = [item.get("id") for item in entries]
           if any(not isinstance(x, str) or not x for x in ids) or len(set(ids)) != len(ids):
               raise SystemExit("Entry IDs missing or duplicated")
-          dua_ids = []
-          for entry in entries:
-              for variation in entry.get("variations", []):
-                  for step in variation.get("steps", []):
-                      for item in step.get("items", []):
-                          dua = item.get("dua")
-                          if isinstance(dua, dict) and dua.get("id"):
-                              dua_ids.append(dua["id"])
-          if len(set(dua_ids)) != 262:
-              raise SystemExit(f"Expected 262 unique dua IDs, got {len(set(dua_ids))}")
+          duas = data.get("duas")
+          if not isinstance(duas, list) or len(duas) != 262:
+              raise SystemExit("Expected exactly 262 canonical dua records")
+          dua_ids = [item.get("id") for item in duas]
+          if any(not isinstance(x, str) or not x for x in dua_ids) or len(set(dua_ids)) != 262:
+              raise SystemExit("Canonical dua IDs missing or duplicated")
           print(f"Validated OpenDua v{data['dataVersion']}: 132 chapters, 267 entries, 262 unique duas, 249 recordings")
 
           # Use GitHub's Contents API directly because checkout's SHA-1 Git
