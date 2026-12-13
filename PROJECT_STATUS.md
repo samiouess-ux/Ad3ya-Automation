@@ -1,7 +1,7 @@
 # Ad3ya Automation — Project Status
 
 ## Current phase
-Phase 2 — initial FFmpeg rendering implementation. Production generation is not enabled.
+Phase 2 — initial FFmpeg rendering implementation and asset-source review. Production generation is not enabled.
 
 ## Confirmed requirements
 - Independent project; do not modify IslamicTikTokAutomation or any Quran project.
@@ -16,14 +16,17 @@ Phase 2 — initial FFmpeg rendering implementation. Production generation is no
 ## Implemented
 - Standard-library catalogue validation for attribution/source requirements, human recordings, audio integrity rules, and explicit asset reuse permission.
 - Publishing metadata validation for vertical 9:16 dimensions, exactly five unique hashtags, non-empty captions, and no music.
-- Initial FFmpeg renderer in `ad3ya/render.py`: loops/crops a background to 1080x1920, overlays a prepared transparent Arabic PNG, maps the supplied audio stream, and uses audio stream-copy (no audio filters, speed changes, or intentional audio trimming).
+- Fixed a regex escaping defect that rejected valid Arabic and Latin hashtags; added explicit Arabic/Latin hashtag tests.
+- Initial FFmpeg renderer in ad3ya/render.py: loops/crops a background to 1080x1920, overlays a prepared transparent Arabic PNG, maps the supplied audio stream, and uses audio stream-copy (no audio filters, speed changes, or intentional audio trimming).
 - Renderer checks required input files, presence of source/output audio, output dimensions, and unchanged audio codec.
 - Unit tests cover renderer command construction and absence of audio processing.
-- Rendering instructions documented in `docs/RENDERING.md`.
+- Rendering instructions documented in docs/RENDERING.md.
+- Added docs/ASSET_SOURCES.md documenting OpenDua as a candidate human recording source under CC BY 4.0, Pexels as a candidate background source subject to per-clip checks, and Amiri as an OFL Arabic font candidate.
 
 ## Not implemented / not verified
-- Real dua, reciter, audio, overlay, or licensed scene assets; catalogues remain empty.
-- Arabic overlay generation/shaping and font licensing.
+- No real dua, reciter, audio, overlay, or licensed scene assets have been imported; catalogues remain empty.
+- OpenDua currently documents recordings by one reciter (Muhammad Jumah); additional distinct reciters still need individually verified permissions.
+- Arabic overlay generation/shaping and visual font tests.
 - Full duration/sample-level audio comparison, Telegram delivery, deduplication, and daily scheduling.
 - CI test results for the latest commits are not yet confirmed.
 - No production workflow, Telegram secrets/bot, or daily schedule is configured.
