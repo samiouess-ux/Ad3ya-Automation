@@ -77,7 +77,7 @@ Scope: OpenDua entries `entry-000075` through `entry-000086` (12 records).
 
 ### entry-000086 / dua-000096 — بسم الله الذي لا يضر مع اسمه شيء
 - Hisn al-Muslim 86; cites Abu Dawud 4/323, At-Tirmidhi 5/465, Ibn Majah 2/332 and Ahmad; the source notes a Hasan chain for Ibn Majah according to Ibn Baz. Recitation count: three times.
-- Evidence: https://sunnah.com/hisn/86 ; https://sunnah.com/tirmidhi:3388
+- Evidence: https://sunnah.com/hisn/87 ; https://sunnah.com/tirmidhi:3388
 - Preliminary result: wording, morning/evening use, three-times count and parallel Tirmidhi report located.
 - Pending: exact edition/chain check, Arabic comparison, translation review, audio audition.
 
