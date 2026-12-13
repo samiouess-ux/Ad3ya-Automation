@@ -21,6 +21,7 @@ Phase 1 — foundation and catalogue validation. Production generation is not en
 
 ## Implemented
 - Standard-library catalogue validation for attribution, source references, human recordings, audio integrity rules, and explicit asset reuse permission.
+- Publishing metadata validation for vertical 9:16 dimensions, exactly five unique hashtags, non-empty captions, and no music.
 - Empty JSON catalogues for duas, reciters, and scenes; no unverified content/assets were added.
 - Unit tests and GitHub Actions test workflow (first run is being checked).
 
