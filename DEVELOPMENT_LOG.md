@@ -29,21 +29,20 @@
 - Earlier run found two failures in the 9:16 ratio check; corrected the equation and confirmed the fix in the successful run.
 
 ## 2026-12-13 — Arabic overlay generator
-- Added ad3ya/overlay.py to create centered transparent PNG overlays with Arabic reshaping and bidirectional text handling, using Pillow, arabic-reshaper, and python-bidi.
+- Added ad3ya/overlay.py to create centered transparent PNG overlays using Pillow.
 - Added word-boundary wrapping and explicit overflow rejection to avoid clipped Arabic text.
 - Added requirements.txt and unit tests for empty text, missing font, and invalid dimensions.
 - Updated docs/RENDERING.md with installation and CLI instructions.
-- Latest fix avoids applying bidi processing twice.
 
-## 2026-12-14 — Arabic overlay CI verification and font clearance
-- Verified GitHub Actions run 49175809887 on commit 6f15c283928416b831f6e2332f422b3ff790d8999e27e6b6b2f96030bf00c789: job, checkout, Python setup, and all unit tests completed successfully.
-- Confirmed the official Amiri font source and SIL Open Font License. The font is fetched at CI time rather than committed to the repository.
-
-## 2026-12-14 — First real Arabic PNG render
-- Added scripts/render_sample_overlay.py to render the Quranic supplication "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ" using the official Amiri font at 1080x1920.
+## 2026-12-14 — Official Amiri font and first Arabic render
+- Added scripts/render_sample_overlay.py to render the Quranic supplication "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ" using official Amiri at 1080x1920.
 - Extended GitHub Actions to install overlay dependencies, fetch the official Amiri font and OFL text, generate the PNG, and upload both as an artifact.
 - First render attempt exposed a Python module import-path issue; fixed the script by adding the repository root to sys.path.
-- Confirmed successful run 49176269989 on commit 4e7e7c784f6f25494af4ec7458b6b77e6ebb6bc03f93a56c89df8ba9268dbf09: all 14 unit tests passed, font/licence retrieval passed, real Arabic PNG generation passed, and artifact upload passed.
-- Artifact name: amiri-arabic-overlay-sample. It has not yet been visually inspected in this chat.
-- Updated PROJECT_STATUS.md with the confirmed result and remaining blockers.
-- No real recitation audio, licensed motion background, video render, Telegram delivery, secrets, or daily schedule was added.
+- Run 49176269989 passed: all 14 unit tests, font/licence retrieval, PNG generation, and artifact upload. Visual inspection then exposed incorrect line order in the first PNG.
+
+## 2026-12-14 — Arabic RTL layout correction
+- Replaced manual arabic-reshaper/python-bidi pre-processing with Pillow RAQM layout, keeping Arabic in logical Unicode order and letting the layout engine handle shaping and RTL together.
+- Run 49176417434 passed on commit 07308762e159c90a0e471b2c236468ec9dcdfca61240274ec8c5bae49aaa917d. All 14 unit tests, font/licence retrieval, real Arabic PNG rendering, and artifact upload succeeded.
+- Downloaded and visually inspected the new 1080x1920 PNG. Arabic reading order is now correct across the two wrapped lines.
+- Updated PROJECT_STATUS.md to record the visual correction and the remaining release blockers.
+- No actual dua recitation audio, licensed motion background, full video render, Telegram delivery, secrets, or daily schedule was added.
