@@ -46,3 +46,9 @@ Do not enable the daily schedule until an end-to-end test verifies content/sourc
 
 ## Orchestration rule
 Record each actual change and test in DEVELOPMENT_LOG.md. Never report a change or test as successful unless the tool/run result confirms it.
+
+
+## Topic navigation (2026-12-14)
+- Added `data/review/TOPIC_INDEX.md`, a navigation index covering all 267 entries across the 19 OpenDua topic tags. Every entry is represented; entries may appear in multiple topics.
+- The index is explicitly non-authoritative: topic placement and OpenDua source locators do not verify Qur'anic/hadith attribution, authenticity, Arabic wording, translation, or audio. All review states remain pending and production eligibility remains false.
+- Next review work must verify each candidate against an identifiable Qur'anic reference or hadith source, then separately audition the exact recording. No bulk auto-approval.
