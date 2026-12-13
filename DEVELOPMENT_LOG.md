@@ -105,3 +105,10 @@
 - Reaffirmed the per-track gate: verify the dua wording and Quran/Sunnah reference, listen for complete wording and natural pauses, preserve the original audio, and record the exact asset URL, duration, CC BY 4.0 attribution and SHA-256 before import.
 - Additional reciters will be added gradually only after suitability and reuse rights are verified. No second reciter is approved yet.
 - No audio file was downloaded/imported in this step. No video render, Telegram delivery, daily schedule, secrets, or production enablement was changed.
+
+
+## 2026-12-14 — First dua and recording selected
+- Verified the Arabic wording of Hisn al-Muslim no. 113, "دعاء الفزع في النوم ومن بُلِيَ بالوحشة", against the published Hisn al-Muslim PDF; confirmed references to Sunan Abi Dawud 3893 and Jami' al-Tirmidhi 3528 (Sahih al-Tirmidhi 3/171).
+- Selected the OpenDua v0.0.3 recording OD-113 by Muhammad Jumah. The user listened to this exact recording and confirmed its sound quality is good.
+- Recorded the dua text, references, exact audio URL, CC BY 4.0 licence, and required attribution in data/duas/catalog.json; updated the reciter research and project status.
+- The MP3 has not yet been downloaded into the repository, so no local asset path, measured duration, or SHA-256 is claimed. No video was rendered, and no Telegram integration or daily production schedule was enabled.
