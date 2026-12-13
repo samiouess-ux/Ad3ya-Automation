@@ -90,3 +90,10 @@
 - The data therefore has zero published + referenced + audio candidates and is not suitable for project content yet. A sample audio URL is retained for optional voice-quality listening only; its entry is draft and unreferenced, so it must not be imported or used.
 - The first full-catalogue workflow's summary step failed because its Markdown summary still expected the previous report keys; corrected the workflow summary in commit e9feba967a29799b30ac03643e23c8287e6dc73d2321a7fa72511c4ff6c5cd4d. The actual API query and artifact upload succeeded.
 - Updated docs/RECITER_RESEARCH.md and PROJECT_STATUS.md with the measured result and rejection. No audio/catalogue/production schedule/Telegram changes were made.
+
+
+## 2026-12-14 — Yahya Hawwa dua-audio lead
+- Found a separate Hisn al-Muslim audio production attributed to Hafiz Shaykh Yahya Hawwa, published as an Angelwing production; public pages describe the two-volume Arabic recitation with English introductions and a current page exposes continuous parts.
+- This confirms a distinct human voice candidate, but no public licence for downloading, editing into per-dua tracks, rehosting, or adapting for TikTok/YouTube videos was found. A public listening/player page is not a reuse licence; pages ask users to support the publisher.
+- Decision: retain as an unapproved research lead only. Do not import or use. No contact or permission request was made. No production or catalogue changes.
+- Updated docs/RECITER_RESEARCH.md and PROJECT_STATUS.md.
