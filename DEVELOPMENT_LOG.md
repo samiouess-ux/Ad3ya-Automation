@@ -112,3 +112,10 @@
 - Selected the OpenDua v0.0.3 recording OD-113 by Muhammad Jumah. The user listened to this exact recording and confirmed its sound quality is good.
 - Recorded the dua text, references, exact audio URL, CC BY 4.0 licence, and required attribution in data/duas/catalog.json; updated the reciter research and project status.
 - The MP3 has not yet been downloaded into the repository, so no local asset path, measured duration, or SHA-256 is claimed. No video was rendered, and no Telegram integration or daily production schedule was enabled.
+
+
+## 2026-12-14 — Bulk dua library source selected
+- Verified the official OpenDua v0.0.5 download and developer documentation: 132 chapters, 267 entries, 262 canonical dua records, and 249 audio recordings; 230 entries have audio. The recordings are by Muhammad Jumah and the source publishes CC BY 4.0 terms and required attribution.
+- Added docs/DUA_LIBRARY.md with the pinned dataset URL, source/licence credit, bulk-intake mapping requirements, and strict per-entry reference/audio review gates.
+- Updated README.md and PROJECT_STATUS.md to distinguish a verified source inventory from an imported/approved production catalogue.
+- The complete JSON snapshot has not been imported; no claim is made that 267 entries are production-ready. OD-113 remains the only individually auditioned recording. No video, Telegram, schedule, or production workflow was enabled.
