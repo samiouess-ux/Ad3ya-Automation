@@ -1,7 +1,7 @@
 # Ad3ya Automation — Project Status
 
 ## Current phase
-Phase 2 — initial FFmpeg rendering implementation and asset-source review. Production generation is not enabled.
+Phase 2 — initial FFmpeg rendering implementation and source/licence research. Production generation is not enabled.
 
 ## Confirmed requirements
 - Independent project; do not modify IslamicTikTokAutomation or any Quran project.
@@ -21,15 +21,17 @@ Phase 2 — initial FFmpeg rendering implementation and asset-source review. Pro
 - Renderer checks required input files, presence of source/output audio, output dimensions, and unchanged audio codec.
 - Unit tests cover renderer command construction and absence of audio processing.
 - Rendering instructions documented in docs/RENDERING.md.
-- Added docs/ASSET_SOURCES.md documenting OpenDua as a candidate human recording source under CC BY 4.0, Pexels as a candidate background source subject to per-clip checks, and Amiri as an OFL Arabic font candidate.
-- Stabilized GitHub Actions checkout: push runs target current main head to avoid stale queued commit checkout failures; concurrency cancels superseded runs.
+- docs/ASSET_SOURCES.md documents OpenDua, Pexels per-clip review, and Amiri font licensing candidates.
+- docs/RECITER_RESEARCH.md records reciter-by-reciter rights review and rejected sources.
+- GitHub Actions workflow updated with concurrency cancellation and current-main checkout on pushes to avoid stale queued commit checkout failures.
 
 ## Not implemented / not verified
 - No real dua, reciter, audio, overlay, or licensed scene assets have been imported; catalogues remain empty.
-- OpenDua currently documents recordings by one reciter (Muhammad Jumah); additional distinct reciters still need individually verified permissions.
+- Only one source-level-cleared dua reciter has been found: Muhammad Jumah via OpenDua CC BY 4.0. It covers 249 tracks/230 recitable entries but remains one voice. No second distinct dua reciter is approved.
+- Individual OpenDua tracks still require selection, download, integrity/listening checks, checksums, and catalogue entries.
 - Arabic overlay generation/shaping and visual font tests.
 - Full duration/sample-level audio comparison, Telegram delivery, deduplication, and daily scheduling.
-- Latest CI run is pending; earlier renderer commit run failed during checkout because the commit had been superseded and was no longer fetchable. Python tests were not reached in that run.
+- The workflow change is now queued; successful Python test completion has not yet been confirmed. Earlier rapid-commit runs were cancelled before setup-python/tests or failed during checkout, so they are not test failures.
 - No production workflow, Telegram secrets/bot, or daily schedule is configured.
 
 ## Release gate
