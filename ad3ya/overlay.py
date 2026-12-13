@@ -73,7 +73,7 @@ def create_overlay(
     for line, (left, top, right, bottom), line_height in zip(lines, boxes, line_heights):
         line_width = right - left
         x = (width - line_width) // 2 - left
-        draw.text((x, y - top), line, font=font, fill=fill, direction="rtl")
+        draw.text((x, y - top), line, font=font, fill=fill)
         y += line_height + line_spacing
 
     Path(output).parent.mkdir(parents=True, exist_ok=True)
