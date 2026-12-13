@@ -17,15 +17,16 @@ Phase 2 — Arabic overlay generation and render pipeline validation. Production
 - Catalogue validation for dua attribution/source requirements, human-only audio, audio integrity rules, and explicit asset reuse permission.
 - Publishing metadata validation for 9:16 dimensions, exactly five unique hashtags, non-empty captions, and no music.
 - Initial FFmpeg renderer: 1080x1920 background loop/crop, transparent Arabic PNG overlay, supplied audio stream-copy; no audio filters, speed changes, or intentional trimming.
-- Arabic overlay generator using Pillow RAQM for Arabic shaping and RTL layout, centered transparent PNG, word-boundary wrapping, and overflow rejection. The previous manual reshaper/bidi pass was visually inspected and replaced after line order was found wrong.
+- Arabic overlay generator using Pillow RAQM for Arabic shaping and RTL layout, centered transparent PNG, word-boundary wrapping, and overflow rejection.
 - CI unit tests and Git SHA-256 checkout setup.
 - Latest verified sample render passed in GitHub Actions run 49176417434 on commit 07308762e159c90a0e471b2c236468ec9dcdfca61240274ec8c5bae49aaa917d. All 14 unit tests passed; official Amiri font and OFL licence downloaded during CI; Arabic PNG generated and uploaded. The downloaded PNG was opened and visually inspected: line order now follows Arabic reading order.
-- Source/licence review documented in docs/ASSET_SOURCES.md and docs/RECITER_RESEARCH.md. Two exact vertical Pexels motion clips are now documented as candidates (ocean aerial and forest waterfall); neither has been downloaded or imported.
-- A 27-second Qunut dua recording on Wikimedia Commons marked CC0 1.0 is documented as a provisional second-voice lead. Its actual reciter is unnamed and its audio/text have not been verified, so it is not approved or counted as a second identified reciter.
+- Source/licence review documented in docs/ASSET_SOURCES.md and docs/RECITER_RESEARCH.md. Two exact vertical Pexels motion clips are documented as candidates; neither has been downloaded or imported.
 
 ## Not implemented / not verified
 - No actual dua recitation audio or licensed motion background has been imported; catalogues remain empty.
-- One source-level-cleared and identified dua reciter: Muhammad Jumah via OpenDua CC BY 4.0 (249 tracks/230 entries, one voice). A Qunut recording is a promising CC0 dua-specific lead, but remains pending listening, word-for-word text verification and identification of the actual voice; it is not yet an approved second reciter.
+- One source-level-cleared and identified dua reciter: Muhammad Jumah via OpenDua CC BY 4.0 (249 tracks/230 entries, one voice).
+- The Wikimedia Commons Qunut recording from PeaceSeekers was rejected after the user listened and confirmed it is not a proper reciter/recitation for this project. It is not an approved second voice.
+- No second distinct, suitable dua reciter with verified reuse rights has been approved.
 - No real FFmpeg video render or sample-level audio comparison has been completed.
 - Telegram bot/delivery, deduplication, and daily scheduling are not implemented.
 - No production workflow, Telegram secrets/bot, or daily schedule is configured.
