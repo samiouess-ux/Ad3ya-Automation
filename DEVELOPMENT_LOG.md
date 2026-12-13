@@ -125,3 +125,13 @@
 - Added `.github/workflows/import-opendua-catalogue.yml` on main. It downloads the pinned official OpenDua v0.0.5 JSON, checks the expected inventory (132 chapters, 267 entries, 262 unique dua IDs, 249 recordings), rejects duplicate entry IDs, and commits the complete raw source snapshot to `data/sources/opendua-v0.0.5.json`.
 - The workflow definition is committed (commit 46bfb118950f3947515ccfb6d8977d9b915fe905071f3f65349b22e428cd504a). The GitHub connector has not yet returned a workflow run for that commit; therefore the downloaded snapshot and validation are pending and are not claimed as complete.
 - No production catalogue promotion, video render, Telegram integration, or schedule was enabled.
+
+
+## 2026-12-14 — OpenDua raw source snapshot imported and verified
+- First import attempt failed at checkout because the repository uses Git SHA-256 object format and the checkout action's SHA-1 client reported `mismatched algorithms: client sha1; server sha256`.
+- Replaced checkout/push with a direct GitHub Contents API upload using the workflow's scoped `GITHUB_TOKEN`, avoiding a local Git clone and preserving the repository's object format.
+- Corrected validation against the actual v0.0.5 schema: the inventory includes a `collections` count in addition to the four tracked counts, and the canonical 262 dua records live in the top-level `duas` array rather than being safely countable by traversing entry steps.
+- Corrected the data/audio licence description in `docs/DUA_LIBRARY.md`: OpenDua's editorial translation/metadata/dataset structure and its Muhammad Jumah recordings are separately licensed CC BY 4.0; the underlying religious texts are not relicensed. Added the exact official attribution block and separate licence links.
+- GitHub Actions import run 49180298281 completed successfully. It validated v0.0.5, 132 chapters, 267 entries, 262 unique canonical dua IDs, and 249 recordings, then committed the raw JSON snapshot as commit c0c60a1ba3cb52a34f1b92af267e9885fca2b9fe28fa581c19f2149249b5a1ee.
+- Fetched the resulting repository file back from main and verified it exists at `data/sources/opendua-v0.0.5.json` (blob SHA 88a13afe83d530243548abc9878ca29987d637c69b1f6639ca0eaa1332315707; 656,144 characters).
+- This is a raw source snapshot only, not a production catalogue import. No entries were promoted, no other recording was auditioned or approved, and no video, Telegram delivery, or daily schedule was enabled.
