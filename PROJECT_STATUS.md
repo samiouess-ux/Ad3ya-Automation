@@ -1,7 +1,7 @@
 # Ad3ya Automation — Project Status
 
 ## Current phase
-Phase 0 — project definition and architecture. Production generation is not enabled.
+Phase 1 — foundation and catalogue validation. Production generation is not enabled.
 
 ## Confirmed requirements
 - Independent project; do not modify IslamicTikTokAutomation or any Quran project.
@@ -14,10 +14,15 @@ Phase 0 — project definition and architecture. Production generation is not en
 - Prefer free/open-source tools and free-tier automation.
 
 ## Not implemented yet
-- Content catalogue and source verification.
-- Reciter/audio catalogue and licensing records.
-- Licensed scene catalogue.
-- Rendering, validation, Telegram delivery, deduplication, and scheduling.
+- Populate content catalogue only with verified duas and references.
+- Populate reciter/audio catalogue with human recordings and documented permissions.
+- Populate scene catalogue with verified reuse licenses.
+- Rendering, Telegram delivery, deduplication, and scheduling.
+
+## Implemented
+- Standard-library catalogue validation for attribution, source references, human recordings, audio integrity rules, and explicit asset reuse permission.
+- Empty JSON catalogues for duas, reciters, and scenes; no unverified content/assets were added.
+- Unit tests and GitHub Actions test workflow (first run is being checked).
 
 ## Release gate
 Do not enable the daily schedule until an end-to-end test verifies content/source, intact audio, 9:16 render, no music, caption plus five hashtags, and Telegram delivery.
