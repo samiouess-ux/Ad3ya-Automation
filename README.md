@@ -12,7 +12,7 @@ An independent, free-first automation project for Arabic dua and Islamic reminde
 - This repository must remain separate from all Quran-video projects.
 
 ## Current development
-The first code foundation is in place: catalogue validation, empty catalogue files, unit tests, and a GitHub Actions test workflow. The catalogues are intentionally empty until reliable content, voice, and visual sources are verified.
+The code foundation, Arabic overlay renderer, and CI validation are in place. The dua library now has a documented bulk source: OpenDua v0.0.5 (267 entries / 262 dua records / 249 recordings across 132 chapters). The complete source snapshot is not yet imported; entries require reference and audio review before production. See [Dua library intake](docs/DUA_LIBRARY.md).
 
 ## Run tests locally
 ```bash
