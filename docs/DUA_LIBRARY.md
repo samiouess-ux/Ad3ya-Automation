@@ -14,13 +14,17 @@ OpenDua's version-pinned Hisn al-Muslim dataset is the first bulk source for the
 
 ## Licence and credit
 
-OpenDua states that its dataset/editorial material and recordings are CC BY 4.0. Preserve the source's attribution and licence notice when redistributing the data or audio. Required audio credit:
+OpenDua publishes its own English translation, transliteration, editorial metadata, and dataset structure under CC BY 4.0. Its recordings by Muhammad Jumah are separately published under CC BY 4.0. The underlying Quranic, hadith, and supplication words are not claimed or relicensed by OpenDua; cite and verify those texts independently. Credit Hisn al-Muslim as the collection and do not imply endorsement by OpenDua, Ihsan Labs, or the Human Development Fund.
 
-`Recitation by Muhammad Jumah for OpenDua.`
+For the dataset and its editorial material, reproduce the official attribution block:
 
-Licence: https://opendua.org/licence/audio
+```text
+OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.
+```
 
-The dataset is based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua does not claim ownership of the underlying Quranic, hadith, or supplication texts. Credit the underlying collection and keep OpenDua's own attribution distinct.
+- Data licence: https://opendua.org/licence/data
+- Audio licence: https://opendua.org/licence/audio
+- Required concise audio credit: `Recitation by Muhammad Jumah for OpenDua.`
 
 ## Bulk intake policy
 
@@ -32,7 +36,7 @@ Every imported item starts as `candidate`, never production-ready by default. Th
 3. Classify Quranic text separately from Sunnah supplications. Do not infer a hadith grading or a specific hadith citation from a Hisn al-Muslim entry number alone.
 4. Require a traceable Quran reference or hadith/source reference before setting `attribution_verified: true`.
 5. Keep entries with missing references in the review queue; do not render or publish them as verified prophetic duas.
-6. Carry the exact audio URL, reciter identity, source duration, CC BY 4.0 licence, and attribution. User approval of OD-113 is approval of that exact recording only, not every track.
+6. Carry the exact audio URL, reciter identity, source duration, applicable CC BY 4.0 licence, and attribution. User approval of OD-113 is approval of that exact recording only, not every track.
 7. Listen to each candidate recording before production to confirm it is the intended recitation, complete, intelligible, and has natural pauses. Never speed it up or cut words.
 8. Preserve source version and IDs so future corrections can be traced without silently changing a previously reviewed dua.
 
@@ -42,4 +46,4 @@ The OpenDua source contains a large, useful library, but it is not the whole dua
 
 ## Current state
 
-The source and its counts/licence have been verified from OpenDua's official download, developer, and licence pages. The full 729 KB JSON has not yet been committed to this repository, and the 267 entries have not yet been imported into the production catalogue. Only Hisn al-Muslim no. 113 / OD-113 is individually recorded and user-auditioned. No daily publishing or Telegram delivery is enabled.
+The official v0.0.5 source inventory and the separate data/audio licence terms have been verified. The full JSON snapshot has not yet been committed to this repository, and the 267 entries have not yet been imported into the production catalogue. Only Hisn al-Muslim no. 113 / OD-113 is individually recorded and user-auditioned. No daily publishing or Telegram delivery is enabled.
