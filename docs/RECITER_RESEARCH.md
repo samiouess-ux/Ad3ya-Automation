@@ -70,3 +70,11 @@ Only one source-level-cleared and identified dua reciter has been found: Muhamma
 - Provider's public pages make a broad "free for any use" statement, but no separate per-recording Creative Commons identifier or downloadable licence text was located in the documentation reviewed. Preserve the provider's exact terms and re-check them before importing or redistributing any audio file.
 - Decision: promising API source and suitable for a no-key technical integration test, but no audio is approved yet. First retrieve the actual reader list and a published dua with references, download one sample without modifying it, and have the user listen for voice quality, complete wording, and natural pauses. Do not count it as a second approved reciter or add it to the production catalogue until that review passes.
 - Example documented sample (ID 1): https://athkar-audio.thkeecdn.com/hamad-aldurayhim/1.84509ed8.m4a . This is an API documentation example, not yet a project-approved asset.
+
+
+### Live probe result — 2026-12-14
+- Added and ran a read-only GitHub Actions probe against the live API. The reader endpoint returned exactly one reader: Hamad Al-Durayhim (`hamad-aldurayhim`).
+- The complete cursor-paginated catalogue returned 243 adhkar across 3 pages. All 243 currently report `status: draft`; 0 entries contain references; 242 have audio; all recording slugs found belong to the same one reader.
+- Therefore there are currently 0 entries meeting the minimum gate of published + referenced + audio. The API is not a usable verified-content source for this project yet, despite the provider's broad free-use statement.
+- A sample audio URL is available for listening to voice quality only (not for production use): https://athkar-audio.thkeecdn.com/hamad-aldurayhim/3.924d0f5e.m4a . Its matching entry is draft and has no source reference. The sample must not be imported or used in a video.
+- Decision: reject Athkar for production at this time. Reconsider only after the provider publishes entries with complete references and adds suitable additional readers or another verified source supplies them. The API probe is read-only and has not modified or downloaded audio.
