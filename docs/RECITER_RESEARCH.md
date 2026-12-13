@@ -94,3 +94,12 @@ Only one source-level-cleared and identified dua reciter has been found: Muhamma
 - The OpenDua audio release remains licensed CC BY 4.0 for redistribution, adaptation/setting to picture, and commercial use, with the required credit: "Recitation by Muhammad Jumah for OpenDua." Include the licence link and do not imply endorsement.
 - Next import gate: choose one actual dua track, independently verify the Arabic text and its Quran/Sunnah reference, listen/check completeness and natural pauses, record exact source URL, duration and SHA-256, then add only that reviewed file to the catalogue.
 - Do not enable daily production yet. Continue adding additional well-known reciters only when the voice is suitable and the exact audio rights cover video reuse.
+
+
+## Track-level selection — OpenDua OD-113 (2026-12-14)
+- Selected dua: "دعاء الفزع في النوم ومن بُلِيَ بالوحشة", Hisn al-Muslim no. 113.
+- Arabic text verified against the published Hisn al-Muslim text: "أعوذ بكلمات الله التامات من غضبه وعقابه، وشر عباده، ومن همزات الشياطين وأن يحضرون".
+- Source references: Sunan Abi Dawud 3893 and Jami' al-Tirmidhi 3528; cited in Hisn al-Muslim with reference to Sahih al-Tirmidhi 3/171. Verification pages: https://d1.islamhouse.com/data/ar/ih_books/single_01/ar_Hisn_Almuslim1436.pdf#page=78 and https://www.arabic-keyboard.info/books/ar/read-book/حصن-المسلم-من-أذكار-الكتاب-والسنة .
+- Audio: https://audio.opendua.org/hisn/v0.0.3/OD-113.mp3 ; OpenDua audio release v0.0.3; source-level CC BY 4.0 permission applies, with required credit "Recitation by Muhammad Jumah for OpenDua." Licence: https://opendua.org/licence/audio .
+- The user listened to this exact OD-113 recording and confirmed it sounds good on 2026-12-14. This is the user’s audio-quality audition, not a claim that the project downloaded or technically measured the file.
+- Status: first selected dua and user-auditioned recording; metadata is in data/duas/catalog.json. The MP3 has NOT yet been downloaded into the repository; local path, duration re-check, SHA-256, and audio-asset catalogue entry remain pending. No video render or production enablement.
