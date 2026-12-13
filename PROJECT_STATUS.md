@@ -25,7 +25,9 @@ Phase 2 — Arabic overlay generation and render pipeline validation. Production
 ## Not implemented / not verified
 - No actual dua recitation audio or licensed motion background has been imported; catalogues remain empty.
 - One source-level-cleared and identified dua reciter: Muhammad Jumah via OpenDua CC BY 4.0 (249 tracks/230 entries, one voice).
-- The Wikimedia Commons Qunut recording from PeaceSeekers was rejected after the user listened and confirmed it is not a proper reciter/recitation for this project. It is not an approved second voice.
+- The Wikimedia Commons Qunut recording from PeaceSeekers was rejected after the user listened and confirmed it is not a proper reciter/recitation for this project.
+- OpenAthan's short AlAdhan dua lead is not approved: actual reciter is unidentified and the documented permission basis does not clearly cover video/social-media use or potential monetization.
+- Masmaa CC0 supplication field recordings are ambient public loudspeaker soundscapes, not suitable solo reciter performances.
 - No second distinct, suitable dua reciter with verified reuse rights has been approved.
 - No real FFmpeg video render or sample-level audio comparison has been completed.
 - Telegram bot/delivery, deduplication, and daily scheduling are not implemented.
