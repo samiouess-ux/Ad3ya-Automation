@@ -55,3 +55,18 @@ This register is intentionally conservative. A freely playable/downloadable file
 ## Current decision
 
 Only one source-level-cleared and identified dua reciter has been found: Muhammad Jumah via OpenDua. No second distinct, suitable dua reciter has been approved. Do not invent a multi-voice catalogue, scrape arbitrary MP3s, or import audio with unclear rights. Continue searching for recordings whose rights holder explicitly permits redistribution and setting the recording to video, including commercial use if the project may later be monetized.
+
+
+## Candidate API: Athkar API (free, no key)
+
+- Official API site: https://athkar.thkee.com/en/
+- Quick start: https://athkar.thkee.com/en/quickstart/
+- Audio guide: https://athkar.thkee.com/en/guides/audio/
+- API base: https://athkar-api.thkeecdn.com/v1
+- The provider states that the API needs no key or sign-up, has no fixed quota for normal use, and is free for any use. Its site also states that the content and audio are open for use in free or paid apps.
+- Audio is exposed per dhikr under `recordings[]`; each recording identifies a reader slug and one or more audio files. `GET /v1/readers` lists available reader voices. The docs' example identifies `hamad-aldurayhim` (Hamad Al-Durayhim), but the complete reader list and the actual number of distinct voices have not yet been independently retrieved.
+- Audio files are documented as AAC in MP4 containers. The provider says recordings were trimmed and loudness-matched to -16 LUFS. This requires listening checks against the Arabic text: verify no words or meaningful natural pauses were cut. Do not speed up, time-stretch, or further trim them in our renderer.
+- The API is explicitly marked beta. Each dhikr has a `status` value (`draft`, `in_review`, or `published`) and structured Quran/hadith references. Only use `published` entries with a complete, independently checked source reference; do not treat every returned entry as religiously approved.
+- Provider's public pages make a broad "free for any use" statement, but no separate per-recording Creative Commons identifier or downloadable licence text was located in the documentation reviewed. Preserve the provider's exact terms and re-check them before importing or redistributing any audio file.
+- Decision: promising API source and suitable for a no-key technical integration test, but no audio is approved yet. First retrieve the actual reader list and a published dua with references, download one sample without modifying it, and have the user listen for voice quality, complete wording, and natural pauses. Do not count it as a second approved reciter or add it to the production catalogue until that review passes.
+- Example documented sample (ID 1): https://athkar-audio.thkeecdn.com/hamad-aldurayhim/1.84509ed8.m4a . This is an API documentation example, not yet a project-approved asset.
