@@ -1,0 +1,56 @@
+name: Athkar API read-only probe
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/probe_athkar_api.py"
+      - ".github/workflows/athkar-api-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && 'main' || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Query public reader and dua endpoints (read-only)
+        run: python scripts/probe_athkar_api.py
+      - name: Publish probe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: athkar-api-probe
+          path: artifacts/athkar-api-probe.json
+          if-no-files-found: warn
+      - name: Add report to workflow summary
+        if: always()
+        run: |
+          if [ -f artifacts/athkar-api-probe.json ]; then
+            echo '## Athkar API probe' >> "$GITHUB_STEP_SUMMARY"
+            python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open("artifacts/athkar-api-probe.json", encoding="utf-8"))
+          print(f"- Reader endpoint records: {d['reader_endpoint_count']}")
+          print(f"- First-page adhkar: {d['first_page_adhkar_count']}")
+          print(f"- Published + referenced + audio candidates: {d['published_referenced_audio_candidates_first_page']}")
+          print(f"- Candidate readers: {', '.join(d['candidate_reader_slugs']) or 'none found'}")
+          s=d.get("sample")
+          if s:
+              print(f"- Sample dhikr ID: {s.get('dhikr_id')}")
+              print(f"- Reader: {s.get('reader_name')} ({s.get('reader')})")
+              print(f"- Duration: {s.get('duration_ms')} ms")
+              print(f"- Audio: {s.get('audio_url')}")
+          print()
+          print("Metadata probe only: no audio was modified or approved.")
+          PY
+          fi
