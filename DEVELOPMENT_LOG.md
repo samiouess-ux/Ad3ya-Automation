@@ -135,3 +135,11 @@
 - GitHub Actions import run 49180298281 completed successfully. It validated v0.0.5, 132 chapters, 267 entries, 262 unique canonical dua IDs, and 249 recordings, then committed the raw JSON snapshot as commit c0c60a1ba3cb52a34f1b92af267e9885fca2b9fe28fa581c19f2149249b5a1ee.
 - Fetched the resulting repository file back from main and verified it exists at `data/sources/opendua-v0.0.5.json` (blob SHA 88a13afe83d530243548abc9878ca29987d637c69b1f6639ca0eaa1332315707; 656,144 characters).
 - This is a raw source snapshot only, not a production catalogue import. No entries were promoted, no other recording was auditioned or approved, and no video, Telegram delivery, or daily schedule was enabled.
+
+
+## 2026-12-14 — Bulk OpenDua review queue generated
+- Created `data/review/opendua-v0.0.5-review.json` from the verified pinned source snapshot. It preserves 267 entries, 262 canonical dua records, all 249 recording occurrences, source chapter/tag/reciter metadata, exact audio URLs/durations, and original variation/step order.
+- Added per-entry and per-dua review gates with default `pending` status and `production_eligible: false`; no item is automatically approved or promoted into `data/duas/catalog.json`.
+- Re-fetched and parsed the committed review file. Structural checks passed: 267 entries, 262 canonical duas, 249 recording occurrences, all review gates pending, and 261 dua records linked to entries.
+- Audit findings retained for review: 230 invocation entries, 21 instruction entries, 16 narration entries; no entry or dua has a populated references array; `sourceReference` values are collection locators, not verified hadith citations. Canonical `dua-000239` is currently unlinked. The 249 recording occurrences contain 248 unique recording IDs because one ID is referenced twice.
+- Updated README, PROJECT_STATUS, and DUA_LIBRARY documentation to distinguish the imported source/review queue from production-approved content. OD-113 remains the only individually user-auditioned recording. No production schedule, Telegram delivery, or publishing was enabled.
