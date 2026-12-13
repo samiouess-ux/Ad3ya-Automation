@@ -156,3 +156,9 @@
 - Located: Hisn al-Muslim 1 (Bukhari/Muslim locator) for entry 1; Sunan Ibn Majah 3878 for entry 2; At-Tirmidhi waking remembrance cross-reference for entry 3; Qur'an Āl `Imrān 3:190–200` for entry 4.
 - Flagged entry 2's specific night-awakening context and entry 4's distinction between Qur'anic wording and the hadith about reciting the final verses.
 - No reference status, text-review status, audio-review status, or production eligibility was changed. All four remain pending pending exact text/variant comparison, translation review, and individual audio audition.
+
+
+## 2026-12-14 — Morning/evening source review batch 02
+- Added `data/review/SOURCE_CHECK_BATCH_02.md` for entries 75–86 (12 records). Located Qur'anic references for Ayat al-Kursi and Al-Ikhlas/Al-Falaq/An-Nas, and source trails in Hisn al-Muslim and cited hadith collections for the remaining entries.
+- Recorded context/production cautions for evening wording variants, repetition counts, source-specific hadith grading attribution, and separation of Qur'anic wording from hadith virtue reports.
+- This remains preliminary source research. Exact Arabic/variant and translation review and individual recording audition remain pending for all 12. No JSON review status or production eligibility was changed.
