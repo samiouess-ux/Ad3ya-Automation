@@ -66,3 +66,15 @@ if the project may later be monetized.
 - This is a genuine dua-specific lead (not Quran recitation or adhan), unlike several previous candidates.
 - Provisional only: the file page does not identify the actual voice/reciter by name, and the audio has not yet been listened to and checked against a reliable Qunut text. Therefore it is not yet counted as a verified second reciter and has not been added to the catalogue.
 - Next checks: listen to the complete original file; establish whether it is a distinct human voice; transcribe/compare every word with an authoritative Qunut wording and identify any regional wording differences; retain the Commons file page, CC0 deed, original file and checksum. If voice identity cannot be established, label it by source/uploader rather than inventing a reciter name.
+
+- Additional related file found: Qunut Nazilah.ogg
+  (https://commons.wikimedia.org/wiki/File:Qunut_Nazilah.ogg), 31 seconds,
+  uploaded as own work by the same Commons user PeaceSeekers on 2024-04-06,
+  and also marked CC0 1.0. It is a second Qunut recording, but because it is
+  from the same uploader and the actual voice is unnamed, it is not evidence
+  of a second distinct reciter. It remains pending audio listening and text
+  verification; do not count it as another voice.
+- Access limitation during this review: the Commons pages and metadata were
+  verified, but the original Ogg media could not be retrieved into the
+  inspection environment. No claim is made about its sound quality, voice
+  identity, wording, or completeness.
