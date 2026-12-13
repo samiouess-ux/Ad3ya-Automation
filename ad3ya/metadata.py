@@ -2,7 +2,8 @@
 from __future__ import annotations
 import re
 
-HASHTAG_RE = re.compile(r"^#[\\w\\u0600-\\u06ff]+$", re.UNICODE)
+# Unicode-aware word characters, including Arabic letters and combining marks.
+HASHTAG_RE = re.compile(r"^#[\w\u0600-\u06ff]+$", re.UNICODE)
 
 
 def validate_publish_metadata(caption: str, hashtags: list[str], width: int, height: int, has_music: bool) -> list[str]:
