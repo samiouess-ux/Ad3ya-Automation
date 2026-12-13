@@ -32,5 +32,6 @@
 - Reviewed OpenDua's published audio licence: its Muhammad Jumah recordings are offered under CC BY 4.0, with attribution and a licence link required; the licence does not cover the underlying religious text.
 - Documented OpenDua, Pexels per-asset review requirements, and Amiri OFL in docs/ASSET_SOURCES.md. No assets were downloaded or added; catalogues remain empty.
 - Found and corrected over-escaped Unicode regex in ad3ya/metadata.py, which rejected Arabic and Latin hashtags. Added tests for mixed Arabic/Latin hashtags and invalid whitespace.
-- GitHub accepted the code, tests, and source notes. Latest CI result is not yet confirmed.
+- The first renderer workflow run failed before setup-python/tests: checkout could not fetch its superseded commit SHA. This was a checkout/ref race, not a Python test failure.
+- Updated the workflow to test current main on push, keep exact SHA on pull requests, and cancel superseded runs. Latest workflow result is pending.
 - No new reciter beyond the one documented candidate is claimed; no Telegram integration or schedule was added.
