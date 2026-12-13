@@ -46,3 +46,11 @@
 - Downloaded and visually inspected the new 1080x1920 PNG. Arabic reading order is now correct across the two wrapped lines.
 - Updated PROJECT_STATUS.md to record the visual correction and the remaining release blockers.
 - No actual dua recitation audio, licensed motion background, full video render, Telegram delivery, secrets, or daily schedule was added.
+
+## 2026-12-14 — Motion-background licensing research
+- Reviewed the official Pexels licence and terms. Documented its permitted use/modification, non-standalone redistribution restriction, and need to review depicted third-party rights.
+- Reviewed the official Pixabay Content License summary. Documented free adaptation/use subject to prohibited-use and third-party-rights checks.
+- Added both as candidate sources in docs/ASSET_SOURCES.md. No specific video clip was selected, downloaded, or added to the scenes catalogue.
+- Rechecked OpenDua's official audio licence and downloads: its current recordings are by Muhammad Jumah under CC BY 4.0 with the required credit. No second distinct dua reciter with verified rights has been approved.
+- Kept dua and scene catalogues empty: a specific dua still needs source-reference validation, and each background clip needs individual URL/licence evidence before import.
+- Updated PROJECT_STATUS.md. No production schedule, Telegram integration, or production enablement was added.
