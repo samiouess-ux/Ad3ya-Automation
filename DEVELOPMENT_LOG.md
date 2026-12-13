@@ -25,12 +25,18 @@
 
 ## 2026-12-13 — CI repair and successful test run
 - Added Git SHA-256 object-format configuration before checkout, required by this repository's object format.
-- Latest run 49175682479 completed successfully on commit ee3664f9070610e1990403ea9d76b1c96b895666df8ee896d3fa2aa61abe02f0. The checkout, Python setup, and unit-test steps all passed.
+- Run 49175682479 completed successfully on commit ee3664f9070610e1990403ea9d76b1c96b895666df8ee896d3fa2aa61abe02f0. The checkout, Python setup, and unit-test steps all passed.
 - Earlier run found two failures in the 9:16 ratio check; corrected the equation and confirmed the fix in the successful run.
 
 ## 2026-12-13 — Arabic overlay generator
 - Added ad3ya/overlay.py to create centered transparent PNG overlays with Arabic reshaping and bidirectional text handling, using Pillow, arabic-reshaper, and python-bidi.
 - Added word-boundary wrapping and explicit overflow rejection to avoid clipped Arabic text.
 - Added requirements.txt and unit tests for empty text, missing font, and invalid dimensions.
-- Updated docs/RENDERING.md with installation and CLI instructions. A real font-based image render and visual review remain unverified.
-- Updated project status. No real assets, Telegram integration, production schedule, or other repository were changed.
+- Updated docs/RENDERING.md with installation and CLI instructions.
+- Latest fix avoids applying bidi processing twice.
+
+## 2026-12-14 — Arabic overlay CI verification and font clearance
+- Verified GitHub Actions run 49175809887 on commit 6f15c283928416b831f6e2332f422b3ff790d8999e27e6b6b2f96030bf00c789: job, checkout, Python setup, and all unit tests completed successfully.
+- Confirmed the official Amiri project publishes the typeface under the SIL Open Font License. No font binary has been downloaded or committed yet; real Arabic PNG rendering and visual inspection remain pending.
+- Updated PROJECT_STATUS.md to reflect the confirmed run and remaining release blockers.
+- No real audio/background assets, Telegram integration, secrets, or daily schedule were added.
