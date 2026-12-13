@@ -60,3 +60,8 @@
 - Investigated an OpenAthan audio-rights register as a possible lead. Its “Dua after Athan” audio is attributed to AlAdhan / Islamic Network, but the reciter and exact upstream variant are unidentified; the stated permission basis is limited to a free app without ads or in-app purchases and does not clearly cover our short-form video use or possible monetization. Rejected for now.
 - The other named voices in that register are Adhan/Fajr Adhan recordings, not dua recordings; not repurposed.
 - Updated docs/RECITER_RESEARCH.md. No audio was downloaded or imported, no catalogue entries were added, and production remains disabled.
+
+## 2026-12-14 — Qunut voice lead and exact scene candidates
+- Found a dua-specific 27-second Qunut recording on Wikimedia Commons, uploaded as the uploader's own work by PeaceSeekers and marked CC0 1.0. This is a promising lead, but the actual reciter is unnamed and the audio/text have not yet been verified; it remains provisional and was not imported.
+- Identified two exact vertical Pexels background candidates: Siarhei Nester's 17-second 9:16 ocean aerial (2160x3840) and Engin Akyurt's 59-second 9:16 forest waterfall (2160x3840). Both pages show the Pexels free licence. They remain candidates pending download, visual/audio inspection, and manifest checksums.
+- Updated docs/RECITER_RESEARCH.md and docs/ASSET_SOURCES.md. No audio/video assets were downloaded or added to catalogues; no production schedule or Telegram delivery was enabled.
