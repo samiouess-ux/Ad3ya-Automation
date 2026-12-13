@@ -46,3 +46,10 @@ Record each actual change and test in DEVELOPMENT_LOG.md. Never report a change 
 - Provider states recordings were trimmed and loudness-matched; one sample must be listened to for complete wording and preserved natural pauses before acceptance.
 - API is beta; only `published` entries with independently checked Quran/hadith references may be considered.
 - Status: promising technical source, not yet approved for production. No audio downloaded/imported and no reciter added to the catalogue. OpenDua/Muhammad Jumah remains the only approved-at-source candidate pending individual track review.
+
+
+## Athkar API — live probe decision (2026-12-14)
+- Read-only probe completed against the live API: exactly one reader (Hamad Al-Durayhim); 243 adhkar scanned across 3 pages; all 243 are currently `draft`; zero have references; 242 have audio; all audio belongs to the same reader.
+- Result: zero entries pass the minimum published + referenced + audio gate. Athkar is not approved for project content or production yet.
+- A direct sample URL is documented only for voice-quality audition; it is not approved for use: https://athkar-audio.thkeecdn.com/hamad-aldurayhim/3.924d0f5e.m4a .
+- Read-only probe workflow and JSON artifact are available. No audio was imported, no reciter was added, and daily production remains disabled.
