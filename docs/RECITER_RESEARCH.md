@@ -57,3 +57,12 @@ if the project may later be monetized.
 - Reviewed OpenAthan's published audio-rights register as a lead. It describes a short “Dua after Athan” file sourced from AlAdhan / Islamic Network, but the reciter and exact upstream variant are not independently identified. The cited permission basis is limited to redistribution in a free application without ads or in-app purchases; it does not clearly clear this project's social-video use or potential monetization. Not approved.
 - The same register's Mishary Alafasy and Ahmed Khalaf recordings are Adhan/Fajr Adhan, not dua recitations; they cannot be repurposed as dua tracks.
 - Decision unchanged: no second distinct dua reciter with sufficiently clear rights has been verified.
+
+## 2026-12-14 — Wikimedia Commons dua recording lead
+
+- Found `Doa Qunut.ogg` on Wikimedia Commons:
+  https://commons.wikimedia.org/wiki/File:Doa_Qunut.ogg
+- The file page identifies it as a 27-second Qunut supplication recording, uploaded as the uploader's own work by `PeaceSeekers` on 2024-04-04, and explicitly dedicated under CC0 1.0. The page provides the original audio file and checksum `8ac026dfdc2fb338902000a7a6262fd0c57f5489`.
+- This is a genuine dua-specific lead (not Quran recitation or adhan), unlike several previous candidates.
+- Provisional only: the file page does not identify the actual voice/reciter by name, and the audio has not yet been listened to and checked against a reliable Qunut text. Therefore it is not yet counted as a verified second reciter and has not been added to the catalogue.
+- Next checks: listen to the complete original file; establish whether it is a distinct human voice; transcribe/compare every word with an authoritative Qunut wording and identify any regional wording differences; retain the Commons file page, CC0 deed, original file and checksum. If voice identity cannot be established, label it by source/uploader rather than inventing a reciter name.
