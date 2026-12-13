@@ -97,3 +97,11 @@
 - This confirms a distinct human voice candidate, but no public licence for downloading, editing into per-dua tracks, rehosting, or adapting for TikTok/YouTube videos was found. A public listening/player page is not a reuse licence; pages ask users to support the publisher.
 - Decision: retain as an unapproved research lead only. Do not import or use. No contact or permission request was made. No production or catalogue changes.
 - Updated docs/RECITER_RESEARCH.md and PROJECT_STATUS.md.
+
+
+## 2026-12-14 — Initial reciter selected by user
+- The user listened to the Muhammad Jumah sample from OpenDua and approved the voice quality.
+- Recorded Muhammad Jumah as the project's first selected reciter. The selection is voice-level only; it does not approve all 249 OpenDua tracks automatically.
+- Reaffirmed the per-track gate: verify the dua wording and Quran/Sunnah reference, listen for complete wording and natural pauses, preserve the original audio, and record the exact asset URL, duration, CC BY 4.0 attribution and SHA-256 before import.
+- Additional reciters will be added gradually only after suitability and reuse rights are verified. No second reciter is approved yet.
+- No audio file was downloaded/imported in this step. No video render, Telegram delivery, daily schedule, secrets, or production enablement was changed.
