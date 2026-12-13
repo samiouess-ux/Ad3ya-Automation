@@ -44,9 +44,9 @@
 - Added docs/RECITER_RESEARCH.md with source links, exact licence boundaries, attribution requirements, and approval status. No audio was downloaded/imported and no catalogue was populated.
 - No second distinct dua reciter has yet been approved. Do not claim multi-reciter availability until exact recording rights are verified.
 
-## 2026-12-13 — CI SHA-256 checkout correction
-- Investigated latest failed Actions run (49175437169). The job failed at actions/checkout before Python setup/tests, with fatal mismatch: client SHA-1; server SHA-256.
-- Confirmed that the workflow Python unit-test step was skipped; this is a Git checkout/object-format mismatch, not a reported Python test failure.
-- Updated .github/workflows/tests.yml to set global init.defaultObjectFormat=sha256 before checkout@v4 initializes its local repository. Existing concurrency and current-main-on-push behavior retained.
-- Updated PROJECT_STATUS.md. The new Actions run and test outcome still require confirmation.
-- No production scheduler, Telegram secrets/bot, assets, or other repositories were changed.
+## 2026-12-13 — CI SHA-256 checkout correction and test-discovered bug
+- Investigated failed Actions run 49175437169: checkout stopped with Git client SHA-1/server SHA-256 mismatch before tests.
+- Added a workflow step setting global init.defaultObjectFormat=sha256 before actions/checkout@v4. Confirmed on run 49175606725 that checkout and Python 3.12 setup both succeeded.
+- The same run executed all 11 unit tests and found 2 failures in metadata validation. Both exposed an inverted aspect-ratio equation: 1080x1920 was incorrectly rejected as not 9:16.
+- Corrected the condition to compare width*16 with height*9. A new Actions run is expected from this commit; the corrected test result is not yet confirmed.
+- Updated PROJECT_STATUS.md with the actual failure and fix state. No production scheduler, Telegram secrets/bot, assets, or other repositories were changed.
