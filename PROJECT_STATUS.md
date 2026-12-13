@@ -22,13 +22,14 @@ Phase 2 — initial FFmpeg rendering implementation and asset-source review. Pro
 - Unit tests cover renderer command construction and absence of audio processing.
 - Rendering instructions documented in docs/RENDERING.md.
 - Added docs/ASSET_SOURCES.md documenting OpenDua as a candidate human recording source under CC BY 4.0, Pexels as a candidate background source subject to per-clip checks, and Amiri as an OFL Arabic font candidate.
+- Stabilized GitHub Actions checkout: push runs target current main head to avoid stale queued commit checkout failures; concurrency cancels superseded runs.
 
 ## Not implemented / not verified
 - No real dua, reciter, audio, overlay, or licensed scene assets have been imported; catalogues remain empty.
 - OpenDua currently documents recordings by one reciter (Muhammad Jumah); additional distinct reciters still need individually verified permissions.
 - Arabic overlay generation/shaping and visual font tests.
 - Full duration/sample-level audio comparison, Telegram delivery, deduplication, and daily scheduling.
-- CI test results for the latest commits are not yet confirmed.
+- Latest CI run is pending; earlier renderer commit run failed during checkout because the commit had been superseded and was no longer fetchable. Python tests were not reached in that run.
 - No production workflow, Telegram secrets/bot, or daily schedule is configured.
 
 ## Release gate
