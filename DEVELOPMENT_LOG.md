@@ -73,3 +73,11 @@
 - Screened Masmaa archive results: CC0 devotional supplication recordings are described as public loudspeaker/field soundscapes, not clean identified solo recitations. Not suitable for the required reciter voice.
 - Reaffirmed the Qunut file rejection based on the user's listening feedback. Muhammad Jumah remains the only identified, source-level-cleared dua reciter.
 - Updated docs/RECITER_RESEARCH.md and PROJECT_STATUS.md. No audio was downloaded or imported; no catalogue, renderer, Telegram integration, or production schedule was changed.
+
+
+## 2026-12-14 — Athkar API candidate reviewed
+- Read the provider's official overview, quick-start, audio guide, pagination, and stability documentation.
+- Confirmed the documented no-key API base is `https://athkar-api.thkeecdn.com/v1`; adhkar expose `recordings[]` with reader slugs and audio file URLs, and `GET /v1/readers` is documented for listing voices. The example identifies Hamad Al-Durayhim.
+- The provider states its audio is trimmed and loudness-matched to -16 LUFS, and the API is in beta with per-entry review status. This means an audio audition and independent reference check are mandatory; only `published` entries with verified references can be candidates.
+- The provider makes a broad free-for-any-use statement, but no separate per-recording licence identifier/text was found in the reviewed documentation. The source is recorded as a promising candidate, not approved production audio.
+- Updated docs/RECITER_RESEARCH.md and PROJECT_STATUS.md. No API audio was downloaded, no catalogue entry or new reciter was added, no renderer/Telegram/schedule was changed, and production remains disabled.
