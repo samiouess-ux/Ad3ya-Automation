@@ -37,6 +37,13 @@
 
 ## 2026-12-14 — Arabic overlay CI verification and font clearance
 - Verified GitHub Actions run 49175809887 on commit 6f15c283928416b831f6e2332f422b3ff790d8999e27e6b6b2f96030bf00c789: job, checkout, Python setup, and all unit tests completed successfully.
-- Confirmed the official Amiri project publishes the typeface under the SIL Open Font License. No font binary has been downloaded or committed yet; real Arabic PNG rendering and visual inspection remain pending.
-- Updated PROJECT_STATUS.md to reflect the confirmed run and remaining release blockers.
-- No real audio/background assets, Telegram integration, secrets, or daily schedule were added.
+- Confirmed the official Amiri font source and SIL Open Font License. The font is fetched at CI time rather than committed to the repository.
+
+## 2026-12-14 — First real Arabic PNG render
+- Added scripts/render_sample_overlay.py to render the Quranic supplication "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ" using the official Amiri font at 1080x1920.
+- Extended GitHub Actions to install overlay dependencies, fetch the official Amiri font and OFL text, generate the PNG, and upload both as an artifact.
+- First render attempt exposed a Python module import-path issue; fixed the script by adding the repository root to sys.path.
+- Confirmed successful run 49176269989 on commit 4e7e7c784f6f25494af4ec7458b6b77e6ebb6bc03f93a56c89df8ba9268dbf09: all 14 unit tests passed, font/licence retrieval passed, real Arabic PNG generation passed, and artifact upload passed.
+- Artifact name: amiri-arabic-overlay-sample. It has not yet been visually inspected in this chat.
+- Updated PROJECT_STATUS.md with the confirmed result and remaining blockers.
+- No real recitation audio, licensed motion background, video render, Telegram delivery, secrets, or daily schedule was added.
