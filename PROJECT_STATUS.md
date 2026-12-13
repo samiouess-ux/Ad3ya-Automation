@@ -24,6 +24,7 @@ Phase 2 — Arabic overlay generation and render pipeline validation. Muhammad J
 - User approved Muhammad Jumah's voice quality and, separately, listened to and approved the exact OD-113 track on 2026-12-14. OpenDua CC BY 4.0 attribution is documented.
 
 ## Not implemented / not verified
+- OpenDua's official version-pinned v0.0.5 dataset has been inventoried: 132 chapters, 267 entries, 262 canonical dua records, and 249 recordings (audio on 230 entries). The bulk intake and review policy is documented in `docs/DUA_LIBRARY.md`. The full source JSON and the other entries have not been imported into the project catalogue; only no. 113 / OD-113 is individually recorded and user-auditioned.
 - First dua metadata is now recorded in `data/duas/catalog.json`: Hisn al-Muslim no. 113 (sleep-fright supplication), with verified text/source references and the OpenDua OD-113 audio URL.
 - The user listened to the exact OD-113 Muhammad Jumah recording and approved its sound quality on 2026-12-14. The MP3 itself has not yet been downloaded into the repository; no local hash or measured duration is recorded. No motion background has been imported.
 - OpenDua has 249 MP3 recordings for 230 recitable entries, all by Muhammad Jumah, under CC BY 4.0. Only OD-113 has been individually selected and user-auditioned so far; approval does not extend to other tracks.
