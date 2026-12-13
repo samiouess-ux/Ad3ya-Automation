@@ -23,7 +23,7 @@ Phase 2 — initial FFmpeg rendering implementation and source/licence research.
 - Rendering instructions documented in docs/RENDERING.md.
 - docs/ASSET_SOURCES.md documents OpenDua, Pexels per-clip review, and Amiri font licensing candidates.
 - docs/RECITER_RESEARCH.md records reciter-by-reciter rights review and rejected sources.
-- GitHub Actions workflow updated with concurrency cancellation and current-main checkout on pushes to avoid stale queued commit checkout failures.
+- CI checkout configured for this repository's SHA-256 Git object format via init.defaultObjectFormat before checkout; concurrency cancellation and current-main checkout on pushes are retained.
 
 ## Not implemented / not verified
 - No real dua, reciter, audio, overlay, or licensed scene assets have been imported; catalogues remain empty.
@@ -31,7 +31,7 @@ Phase 2 — initial FFmpeg rendering implementation and source/licence research.
 - Individual OpenDua tracks still require selection, download, integrity/listening checks, checksums, and catalogue entries.
 - Arabic overlay generation/shaping and visual font tests.
 - Full duration/sample-level audio comparison, Telegram delivery, deduplication, and daily scheduling.
-- The workflow change is now queued; successful Python test completion has not yet been confirmed. Earlier rapid-commit runs were cancelled before setup-python/tests or failed during checkout, so they are not test failures.
+- The SHA-256 CI fix has been committed; its new workflow run and Python test result are still pending confirmation.
 - No production workflow, Telegram secrets/bot, or daily schedule is configured.
 
 ## Release gate
