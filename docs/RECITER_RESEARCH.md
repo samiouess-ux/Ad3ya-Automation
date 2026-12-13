@@ -78,3 +78,11 @@ Only one source-level-cleared and identified dua reciter has been found: Muhamma
 - Therefore there are currently 0 entries meeting the minimum gate of published + referenced + audio. The API is not a usable verified-content source for this project yet, despite the provider's broad free-use statement.
 - A sample audio URL is available for listening to voice quality only (not for production use): https://athkar-audio.thkeecdn.com/hamad-aldurayhim/3.924d0f5e.m4a . Its matching entry is draft and has no source reference. The sample must not be imported or used in a video.
 - Decision: reject Athkar for production at this time. Reconsider only after the provider publishes entries with complete references and adds suitable additional readers or another verified source supplies them. The API probe is read-only and has not modified or downloaded audio.
+
+
+### Additional reciter candidate — Shaykh Yahya Hawwa (2026-12-14)
+- A full Arabic/English-introduction Hisn al-Muslim audio production recited by Hafiz Shaykh Yahya Hawwa is documented by multiple pages identifying the publisher as Angelwing. It covers the book in two volumes; a current web page also exposes the full recording as two continuous parts.
+- Evidence: Google Play app description identifies the reciter and says the app includes the audio; publisher/distributor descriptions identify the Angelwing production. A public player page embeds Part One, but explicitly asks users to support/buy from the publisher.
+- This is a genuinely different named voice from Muhammad Jumah and Hamad Al-Durayhim, and is a promising voice-quality candidate. However, no public licence authorizing copying, editing, rehosting, or placing the recording into monetizable TikTok/YouTube videos was found. Public availability and free listening are not redistribution rights.
+- Decision: do not download/import, cut into per-dua clips, or use in production. Do not count as an approved second reciter. Keep as an unapproved candidate unless the publisher provides an explicit reuse licence or a verified open-licensed release is located.
+- No contact was made and no permission request was sent. This research does not change the approved catalogue: Muhammad Jumah remains the only source-level-cleared dua reciter; individual audio/text pairs still require review.
