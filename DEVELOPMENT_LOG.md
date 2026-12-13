@@ -35,7 +35,7 @@
 - Updated docs/RENDERING.md with installation and CLI instructions.
 
 ## 2026-12-14 — Official Amiri font and first Arabic render
-- Added scripts/render_sample_overlay.py to render the Quranic supplication "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ" using official Amiri at 1080x1920.
+- Added scripts/render_sample_overlay.py to render the Quranic supplication using official Amiri at 1080x1920.
 - Extended GitHub Actions to install overlay dependencies, fetch the official Amiri font and OFL text, generate the PNG, and upload both as an artifact.
 - First render attempt exposed a Python module import-path issue; fixed the script by adding the repository root to sys.path.
 - Run 49176269989 passed: all 14 unit tests, font/licence retrieval, PNG generation, and artifact upload. Visual inspection then exposed incorrect line order in the first PNG.
@@ -61,12 +61,8 @@
 - The other named voices in that register are Adhan/Fajr Adhan recordings, not dua recordings; not repurposed.
 - Updated docs/RECITER_RESEARCH.md. No audio was downloaded or imported, no catalogue entries were added, and production remains disabled.
 
-## 2026-12-14 — Qunut voice lead and exact scene candidates
-- Found a dua-specific 27-second Qunut recording on Wikimedia Commons, uploaded as the uploader's own work by PeaceSeekers and marked CC0 1.0. This is a promising lead, but the actual reciter is unnamed and the audio/text have not yet been verified; it remains provisional and was not imported.
-- Identified two exact vertical Pexels background candidates: Siarhei Nester's 17-second 9:16 ocean aerial (2160x3840) and Engin Akyurt's 59-second 9:16 forest waterfall (2160x3840). Both pages show the Pexels free licence. They remain candidates pending download, visual/audio inspection, and manifest checksums.
-- Updated docs/RECITER_RESEARCH.md and docs/ASSET_SOURCES.md. No audio/video assets were downloaded or added to catalogues; no production schedule or Telegram delivery was enabled.
-
-## 2026-12-14 — Second Commons Qunut file and media-inspection limitation
-- Verified a second dua-specific file, Qunut Nazilah.ogg (31 s), also uploaded by PeaceSeekers as own work and marked CC0 1.0. It is a separate recording, but the same uploader and unnamed voice mean it is not evidence of a second distinct reciter.
-- Re-opened the first Doa Qunut.ogg page and confirmed its 27-second duration, uploader, CC0 terms, and file checksum. Attempted to retrieve the original Ogg for listening/inspection, but the media host was inaccessible to the current inspection environment. No audio-quality, voice-identity, wording, or completeness claims are made.
-- Updated docs/RECITER_RESEARCH.md. Both files remain provisional; no audio was imported and catalogues remain empty.
+## 2026-12-14 — Qunut voice lead rejected after user listening
+- The Wikimedia Commons Doa Qunut.ogg file from PeaceSeekers had initially been recorded only as a provisional CC0 lead because its reciter was unnamed and the media could not be inspected in the review environment.
+- The user listened to the sent recording and confirmed it is not a proper reciter/recitation suitable for the project.
+- Rejected the recording. It must not be imported, added to the reciter catalogue, or counted as a second voice. The related Qunut Nazilah file from the same uploader is not accepted either.
+- Updated the research register and project status to reflect the user's direct listening feedback. No audio was imported; no catalogue, production schedule, Telegram integration, or other project was changed.
