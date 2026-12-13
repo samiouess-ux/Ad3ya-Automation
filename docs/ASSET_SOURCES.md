@@ -94,3 +94,13 @@ substitute for checking the current Pexels licence and the actual clip.
   count it as a second identified reciter until those checks are complete.
 - Commons file SHA-1 shown on the page:
   8ac026dfdc2fb338902000a7a6262fd0c57f5489
+
+- Related second recording: https://commons.wikimedia.org/wiki/File:Qunut_Nazilah.ogg
+  (31 seconds, uploaded by the same Commons user PeaceSeekers, also marked
+  CC0 1.0). This is another Qunut recording, not proof of another reciter:
+  the actual speaker is unnamed and may be the same voice. Both recordings
+  remain unverified and unimported until the original media can be listened to
+  and compared word-for-word with a reliable text.
+- The current inspection environment could verify the file pages and licence
+  metadata but could not retrieve the original Ogg media. Do not infer audio
+  quality, voice identity, or wording from the page metadata.
