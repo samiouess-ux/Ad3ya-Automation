@@ -1,0 +1,72 @@
+name: Import pinned OpenDua source catalogue
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-opendua-catalogue.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opendua-catalogue-import
+  cancel-in-progress: false
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and validate pinned source
+        run: |
+          set -euo pipefail
+          mkdir -p data/sources
+          curl --fail --location --silent --show-error \
+            https://opendua.hdfund.org/v0.0.5/catalogue.json \
+            --output data/sources/opendua-v0.0.5.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("data/sources/opendua-v0.0.5.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          expected = {"chapters": 132, "entries": 267, "duas": 262, "recordings": 249}
+          if data.get("dataVersion") != "0.0.5":
+              raise SystemExit("Unexpected OpenDua dataVersion")
+          if data.get("counts") != expected:
+              raise SystemExit(f"Unexpected source inventory: {data.get('counts')}")
+          entries = data.get("entries")
+          if not isinstance(entries, list) or len(entries) != 267:
+              raise SystemExit("Expected exactly 267 source entries")
+          ids = [item.get("id") for item in entries]
+          if any(not isinstance(x, str) or not x for x in ids) or len(set(ids)) != len(ids):
+              raise SystemExit("Entry IDs missing or duplicated")
+          dua_ids = []
+          for entry in entries:
+              for variation in entry.get("variations", []):
+                  for step in variation.get("steps", []):
+                      for item in step.get("items", []):
+                          dua = item.get("dua")
+                          if isinstance(dua, dict) and dua.get("id"):
+                              dua_ids.append(dua["id"])
+          if len(set(dua_ids)) != 262:
+              raise SystemExit(f"Expected 262 unique dua IDs, got {len(set(dua_ids))}")
+          print(f"Validated OpenDua v{data['dataVersion']}: {len(entries)} entries, {len(set(dua_ids))} duas")
+          PY
+      - name: Commit source snapshot
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sources/opendua-v0.0.5.json
+          if git diff --cached --quiet; then
+            echo "Pinned source snapshot is already current."
+            exit 0
+          fi
+          git commit -m "data: import pinned OpenDua v0.0.5 source catalogue"
+          git push origin HEAD:main
