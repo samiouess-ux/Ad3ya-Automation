@@ -32,6 +32,14 @@
 - Reviewed OpenDua's published audio licence: its Muhammad Jumah recordings are offered under CC BY 4.0, with attribution and a licence link required; the licence does not cover the underlying religious text.
 - Documented OpenDua, Pexels per-asset review requirements, and Amiri OFL in docs/ASSET_SOURCES.md. No assets were downloaded or added; catalogues remain empty.
 - Found and corrected over-escaped Unicode regex in ad3ya/metadata.py, which rejected Arabic and Latin hashtags. Added tests for mixed Arabic/Latin hashtags and invalid whitespace.
-- The first renderer workflow run failed before setup-python/tests: checkout could not fetch its superseded commit SHA. This was a checkout/ref race, not a Python test failure.
-- Updated the workflow to test current main on push, keep exact SHA on pull requests, and cancel superseded runs. Latest workflow result is pending.
-- No new reciter beyond the one documented candidate is claimed; no Telegram integration or schedule was added.
+- The first renderer workflow run failed before setup-python/tests because checkout could not fetch a superseded commit SHA. A subsequent run was cancelled during checkout after newer commits arrived; Python tests were not reached.
+- Updated workflow to test current main on pushes, retain exact SHA for pull requests, and cancel superseded runs. A fresh workflow run was queued; successful completion is not confirmed.
+- No Telegram integration or schedule was added.
+
+## 2026-12-13 — Reciter rights research
+- Checked OpenDua downloads, audio licence, credits, and methodology. It provides 249 MP3 tracks for 230 recitable entries, all recorded by Muhammad Jumah, under CC BY 4.0 with attribution and permission to set the audio to video and use commercially.
+- Confirmed that this is one voice only; it does not satisfy the multi-reciter requirement by itself.
+- Reviewed Copyright Free Sadaqah as a CC0 Quran-recitation source, but it is not a dua recording collection and was not approved for the dua catalogue.
+- Reviewed third-party Quran audio aggregators: their code/metadata licences do not automatically cover audio, and non-commercial redistribution terms are not blanket permission for this project's video use. Not approved.
+- Added docs/RECITER_RESEARCH.md with source links, exact licence boundaries, attribution requirements, and approval status. No audio was downloaded/imported and no catalogue was populated.
+- No second distinct dua reciter has yet been approved. Do not claim multi-reciter availability until exact recording rights are verified.
