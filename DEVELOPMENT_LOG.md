@@ -54,3 +54,9 @@
 - Rechecked OpenDua's official audio licence and downloads: its current recordings are by Muhammad Jumah under CC BY 4.0 with the required credit. No second distinct dua reciter with verified rights has been approved.
 - Kept dua and scene catalogues empty: a specific dua still needs source-reference validation, and each background clip needs individual URL/licence evidence before import.
 - Updated PROJECT_STATUS.md. No production schedule, Telegram integration, or production enablement was added.
+
+## 2026-12-14 — Second dua-reciter rights investigation
+- Rechecked OpenDua's current official dataset and audio licence: 249 tracks / 230 recitable entries, all by Muhammad Jumah, CC BY 4.0. This remains one cleared voice.
+- Investigated an OpenAthan audio-rights register as a possible lead. Its “Dua after Athan” audio is attributed to AlAdhan / Islamic Network, but the reciter and exact upstream variant are unidentified; the stated permission basis is limited to a free app without ads or in-app purchases and does not clearly cover our short-form video use or possible monetization. Rejected for now.
+- The other named voices in that register are Adhan/Fajr Adhan recordings, not dua recordings; not repurposed.
+- Updated docs/RECITER_RESEARCH.md. No audio was downloaded or imported, no catalogue entries were added, and production remains disabled.
