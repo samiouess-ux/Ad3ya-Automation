@@ -63,3 +63,34 @@ downloaded or bundled by this change.
 - For every chosen clip, retain the exact asset page URL, creator, download date,
   licence evidence, and file checksum.
 - No Pixabay clip has yet been selected or added to the project.
+
+## 2026-12-14 — Individual motion-background candidates (not imported)
+
+The following exact Pexels pages identify the clips as free under the Pexels
+licence. They are candidates only; no file has been downloaded, visually
+reviewed frame-by-frame, or added to the scene catalogue.
+
+1. Ocean waves, aerial, vertical:
+   - https://www.pexels.com/video/serene-ocean-waves-aerial-view-36852907/
+   - Creator: Siarhei Nester; 2160x3840 (9:16), 17 seconds, 60 fps.
+2. Forest waterfall, vertical:
+   - https://www.pexels.com/video/serene-forest-waterfall-cascading-in-sunlight-31194458/
+   - Creator: Engin Akyurt; 2160x3840 (9:16), 59 seconds, 29.97 fps.
+
+Before import, download the exact source file and inspect it for visible people,
+brands, overlays, audio tracks, and suitability behind Arabic text. Preserve
+the source page, creator, date, licence evidence and SHA-256 checksum in the
+scene manifest. Do not treat a search result or a free-download label as a
+substitute for checking the current Pexels licence and the actual clip.
+
+## Dua recording candidate — Wikimedia Commons Qunut (pending verification)
+
+- File page: https://commons.wikimedia.org/wiki/File:Doa_Qunut.ogg
+- The page describes a 27-second Qunut dua recording, uploaded as own work by
+  PeaceSeekers on 2024-04-04, and lists CC0 1.0.
+- This is a dua-specific candidate, not a Quran recitation or adhan.
+- The actual reciter is not named. The audio has not yet been listened to or
+  checked word-for-word against an authoritative Qunut text. Do not import or
+  count it as a second identified reciter until those checks are complete.
+- Commons file SHA-1 shown on the page:
+  8ac026dfdc2fb338902000a7a6262fd0c57f5489
