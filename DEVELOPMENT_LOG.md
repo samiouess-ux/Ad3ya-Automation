@@ -81,3 +81,12 @@
 - The provider states its audio is trimmed and loudness-matched to -16 LUFS, and the API is in beta with per-entry review status. This means an audio audition and independent reference check are mandatory; only `published` entries with verified references can be candidates.
 - The provider makes a broad free-for-any-use statement, but no separate per-recording licence identifier/text was found in the reviewed documentation. The source is recorded as a promising candidate, not approved production audio.
 - Updated docs/RECITER_RESEARCH.md and PROJECT_STATUS.md. No API audio was downloaded, no catalogue entry or new reciter was added, no renderer/Telegram/schedule was changed, and production remains disabled.
+
+
+## 2026-12-14 — Live Athkar API probe and production decision
+- Added `scripts/probe_athkar_api.py` and a read-only GitHub Actions workflow, with no API key or secrets. The workflow queries the reader endpoint and all cursor-paginated adhkar metadata; it never downloads or modifies audio.
+- First probe run 49177706494 succeeded and confirmed the API is reachable; it returned one reader, Hamad Al-Durayhim.
+- Expanded the probe to inspect the full catalogue. Run 49177767190 successfully queried the live API and uploaded the JSON report (artifact 16702393408). It scanned 243 entries across 3 pages: all 243 are `draft`, none contain references, 242 have audio, and all recording slugs identify the same reader.
+- The data therefore has zero published + referenced + audio candidates and is not suitable for project content yet. A sample audio URL is retained for optional voice-quality listening only; its entry is draft and unreferenced, so it must not be imported or used.
+- The first full-catalogue workflow's summary step failed because its Markdown summary still expected the previous report keys; corrected the workflow summary in commit e9feba967a29799b30ac03643e23c8287e6dc73d2321a7fa72511c4ff6c5cd4d. The actual API query and artifact upload succeeded.
+- Updated docs/RECITER_RESEARCH.md and PROJECT_STATUS.md with the measured result and rejection. No audio/catalogue/production schedule/Telegram changes were made.
