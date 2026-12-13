@@ -18,23 +18,26 @@ jobs:
   import-source:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
       - name: Download and validate pinned source
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
-          mkdir -p data/sources
           curl --fail --location --silent --show-error \
             https://opendua.hdfund.org/v0.0.5/catalogue.json \
-            --output data/sources/opendua-v0.0.5.json
+            --output /tmp/opendua-v0.0.5.json
           python - <<'PY'
+          import base64
           import json
+          import os
+          import urllib.error
+          import urllib.request
           from pathlib import Path
-          p = Path("data/sources/opendua-v0.0.5.json")
-          data = json.loads(p.read_text(encoding="utf-8"))
+
+          path = Path("/tmp/opendua-v0.0.5.json")
+          raw = path.read_bytes()
+          data = json.loads(raw.decode("utf-8"))
           expected = {"chapters": 132, "entries": 267, "duas": 262, "recordings": 249}
           if data.get("dataVersion") != "0.0.5":
               raise SystemExit("Unexpected OpenDua dataVersion")
@@ -56,17 +59,47 @@ jobs:
                               dua_ids.append(dua["id"])
           if len(set(dua_ids)) != 262:
               raise SystemExit(f"Expected 262 unique dua IDs, got {len(set(dua_ids))}")
-          print(f"Validated OpenDua v{data['dataVersion']}: {len(entries)} entries, {len(set(dua_ids))} duas")
+          print(f"Validated OpenDua v{data['dataVersion']}: {len(entries)} entries, {len(set(dua_ids))} unique duas")
+
+          # Use GitHub's Contents API directly: this repository uses Git SHA-256
+          # object format, which the checkout action's SHA-1 client cannot fetch.
+          repo = os.environ["GH_REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          api = f"https://api.github.com/repos/{repo}/contents/data/sources/opendua-v0.0.5.json"
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {token}",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "Ad3ya-Automation-source-import",
+          }
+          current_sha = None
+          try:
+              req = urllib.request.Request(api + "?ref=main", headers=headers)
+              with urllib.request.urlopen(req) as response:
+                  current = json.load(response)
+              current_sha = current.get("sha")
+              existing = base64.b64decode(current.get("content", ""))
+              if existing == raw:
+                  print("Pinned source snapshot is already current; no commit needed.")
+                  raise SystemExit(0)
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+
+          payload = {
+              "message": "data: import pinned OpenDua v0.0.5 source catalogue",
+              "content": base64.b64encode(raw).decode("ascii"),
+              "branch": "main",
+          }
+          if current_sha:
+              payload["sha"] = current_sha
+          request = urllib.request.Request(
+              api,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={**headers, "Content-Type": "application/json"},
+              method="PUT",
+          )
+          with urllib.request.urlopen(request) as response:
+              result = json.load(response)
+          print("Committed source snapshot:", result["commit"]["sha"])
           PY
-      - name: Commit source snapshot
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sources/opendua-v0.0.5.json
-          if git diff --cached --quiet; then
-            echo "Pinned source snapshot is already current."
-            exit 0
-          fi
-          git commit -m "data: import pinned OpenDua v0.0.5 source catalogue"
-          git push origin HEAD:main
