@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
 BASE = "https://athkar-api.thkeecdn.com/v1"
@@ -39,10 +41,7 @@ def rows(payload: object, *keys: str) -> list[dict]:
 
 def main() -> int:
     readers_payload = get_json("/readers")
-    adhkar_payload = get_json("/adhkar?limit=100")
-
     readers = rows(readers_payload, "readers", "data", "items")
-    adhkar = rows(adhkar_payload, "data", "adhkar", "items")
 
     reader_names: dict[str, str] = {}
     for reader in readers:
@@ -51,13 +50,33 @@ def main() -> int:
         if slug:
             reader_names[slug] = name
 
+    # Read the complete cursor-paginated catalogue, capped defensively at 50 pages.
+    adhkar: list[dict] = []
+    cursor: str | None = None
+    pages = 0
+    while pages < 50:
+        query = {"limit": "100"}
+        if cursor:
+            query["cursor"] = cursor
+        payload = get_json("/adhkar?" + urlencode(query))
+        page_rows = rows(payload, "data", "adhkar", "items")
+        if not page_rows:
+            break
+        adhkar.extend(page_rows)
+        pages += 1
+        cursor_value = payload.get("next_cursor") if isinstance(payload, dict) else None
+        cursor = str(cursor_value) if cursor_value is not None else None
+        if cursor is None:
+            break
+
+    status_counts = Counter(str(item.get("status") or "missing") for item in adhkar)
+    with_references = [item for item in adhkar if isinstance(item.get("references"), list) and item["references"]]
+    with_audio = [item for item in adhkar if isinstance(item.get("recordings"), list) and item["recordings"]]
+
+    examples = []
+    all_recording_readers: set[str] = set()
     candidates = []
     for dhikr in adhkar:
-        if dhikr.get("status") != "published":
-            continue
-        references = dhikr.get("references")
-        if not isinstance(references, list) or not references:
-            continue
         recordings = dhikr.get("recordings")
         if not isinstance(recordings, list):
             continue
@@ -65,6 +84,8 @@ def main() -> int:
             if not isinstance(recording, dict):
                 continue
             reader = str(recording.get("reader") or "").strip()
+            if reader:
+                all_recording_readers.add(reader)
             files = recording.get("files")
             if not reader or not isinstance(files, list):
                 continue
@@ -75,35 +96,46 @@ def main() -> int:
                     if isinstance(item, dict)
                     and item.get("url")
                     and str(item["url"]).startswith("https://")
-                    and __import__("urllib.parse", fromlist=["urlparse"]).urlparse(
-                        str(item["url"])
-                    ).hostname == AUDIO_HOST
+                    and urlparse(str(item["url"])).hostname == AUDIO_HOST
                 ),
                 None,
             )
-            if audio_url:
-                candidates.append(
-                    {
-                        "dhikr_id": dhikr.get("id"),
-                        "text_ar": dhikr.get("text_ar"),
-                        "status": dhikr.get("status"),
-                        "references": references,
-                        "reader": reader,
-                        "reader_name": reader_names.get(reader, reader),
-                        "duration_ms": recording.get("duration_ms"),
-                        "audio_url": audio_url,
-                    }
-                )
+            if not audio_url:
+                continue
+            example = {
+                "dhikr_id": dhikr.get("id"),
+                "text_ar": dhikr.get("text_ar"),
+                "status": dhikr.get("status"),
+                "references": dhikr.get("references") or [],
+                "reader": reader,
+                "reader_name": reader_names.get(reader, reader),
+                "duration_ms": recording.get("duration_ms"),
+                "audio_url": audio_url,
+            }
+            if len(examples) < 5:
+                examples.append(example)
+            if dhikr.get("status") == "published" and example["references"]:
+                candidates.append(example)
 
-    unique_readers = sorted({item["reader"] for item in candidates})
     report = {
         "api_base": BASE,
         "reader_endpoint_count": len(readers),
-        "reader_endpoint_slugs": sorted(reader_names),
-        "first_page_adhkar_count": len(adhkar),
-        "published_referenced_audio_candidates_first_page": len(candidates),
-        "candidate_reader_slugs": unique_readers,
-        "sample": candidates[0] if candidates else None,
+        "reader_endpoint": [
+            {
+                "slug": str(item.get("id") or item.get("slug") or item.get("reader") or ""),
+                "name": str(item.get("name") or item.get("display_name") or ""),
+            }
+            for item in readers
+        ],
+        "reader_slugs_found_in_recordings": sorted(all_recording_readers),
+        "pages_read": pages,
+        "total_adhkar_read": len(adhkar),
+        "status_counts": dict(status_counts),
+        "entries_with_references": len(with_references),
+        "entries_with_audio": len(with_audio),
+        "published_referenced_audio_candidates": len(candidates),
+        "audio_examples": examples,
+        "approved_candidate": candidates[0] if candidates else None,
         "note": (
             "Read-only metadata probe. Audio has not been listened to or approved. "
             "Provider documentation says recordings are trimmed and loudness-matched; "
@@ -120,8 +152,6 @@ def main() -> int:
         print("WARNING: reader endpoint response shape was not recognized.", file=sys.stderr)
     if not adhkar:
         print("WARNING: adhkar endpoint response shape was not recognized.", file=sys.stderr)
-    if not candidates:
-        print("WARNING: no published, referenced audio candidate found in first page.", file=sys.stderr)
     return 0
 
 
