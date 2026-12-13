@@ -5,17 +5,6 @@ import argparse
 from pathlib import Path
 
 
-def _shape_arabic(text: str) -> str:
-    try:
-        import arabic_reshaper
-        from bidi.algorithm import get_display
-    except ImportError as exc:
-        raise RuntimeError(
-            "Install requirements.txt (arabic-reshaper and python-bidi) for Arabic shaping"
-        ) from exc
-    return get_display(arabic_reshaper.reshape(text))
-
-
 def create_overlay(
     text: str,
     font_path: str,
@@ -40,30 +29,42 @@ def create_overlay(
     except ImportError as exc:
         raise RuntimeError("Install Pillow from requirements.txt") from exc
 
-    shaped_lines = [_shape_arabic(line) for line in text.splitlines() if line.strip()]
-    font = ImageFont.truetype(font_path, font_size)
+    # Pillow's RAQM engine performs Arabic shaping and bidi layout together.
+    # Keep the original logical Unicode order; do not pre-reverse or reshape it.
+    try:
+        font = ImageFont.truetype(
+            font_path, font_size, layout_engine=ImageFont.Layout.RAQM
+        )
+    except (AttributeError, ValueError) as exc:
+        raise RuntimeError(
+            "This Pillow build needs libraqm support for correct Arabic RTL layout"
+        ) from exc
+
     probe = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(probe)
+    original_lines = [line.strip() for line in text.splitlines() if line.strip()]
 
-    # Wrap on whitespace while measuring the shaped RTL line.
+    # Wrap in logical reading order, measuring with the same RTL shaping engine.
     lines: list[str] = []
-    for original, shaped in zip(
-        [line for line in text.splitlines() if line.strip()], shaped_lines
-    ):
-        words = original.split()
+    for original in original_lines:
         current = ""
-        for word in words:
+        for word in original.split():
             candidate = f"{current} {word}".strip()
-            measured = _shape_arabic(candidate)
-            if current and draw.textbbox((0, 0), measured, font=font)[2] > max_text_width:
-                lines.append(_shape_arabic(current))
+            measured = draw.textbbox(
+                (0, 0), candidate, font=font, direction="rtl", language="ar"
+            )[2]
+            if current and measured > max_text_width:
+                lines.append(current)
                 current = word
             else:
                 current = candidate
         if current:
-            lines.append(_shape_arabic(current))
+            lines.append(current)
 
-    boxes = [draw.textbbox((0, 0), line, font=font) for line in lines]
+    boxes = [
+        draw.textbbox((0, 0), line, font=font, direction="rtl", language="ar")
+        for line in lines
+    ]
     line_heights = [bottom - top for _, top, _, bottom in boxes]
     total_height = sum(line_heights) + line_spacing * max(0, len(lines) - 1)
     if total_height > height:
@@ -73,7 +74,14 @@ def create_overlay(
     for line, (left, top, right, bottom), line_height in zip(lines, boxes, line_heights):
         line_width = right - left
         x = (width - line_width) // 2 - left
-        draw.text((x, y - top), line, font=font, fill=fill)
+        draw.text(
+            (x, y - top),
+            line,
+            font=font,
+            fill=fill,
+            direction="rtl",
+            language="ar",
+        )
         y += line_height + line_spacing
 
     Path(output).parent.mkdir(parents=True, exist_ok=True)
@@ -81,7 +89,7 @@ def create_overlay(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render properly shaped Arabic text to a transparent PNG.")
+    parser = argparse.ArgumentParser(description="Render Arabic RTL text to a transparent PNG.")
     parser.add_argument("--text", required=True, help="Approved Arabic dua text")
     parser.add_argument("--font", required=True, help="Path to a licensed Arabic TTF/OTF font")
     parser.add_argument("--output", required=True)
