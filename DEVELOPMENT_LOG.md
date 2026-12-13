@@ -149,3 +149,10 @@
 - Generated `data/review/TOPIC_INDEX.md` from the committed OpenDua review queue. It indexes all 267 entries under 19 topic tags and includes entry IDs, titles, entry types, chapter IDs, and source locators. All 267 entries have at least one tag; entries can appear in multiple topics.
 - Added explicit review guidance: topic labels/source locators are not proof of religious attribution; Qur'anic items require surah/ayah checks, hadith items require identifiable references, and audio audition is a separate gate.
 - Confirmed this is navigation only. No source/text/audio status was changed, no dua was promoted, and `production_eligible` remains false throughout the review queue.
+
+
+## 2026-12-14 — Preliminary source check batch 01
+- Researched the first four waking-up entries against accessible Hadith/Qur'an sources and recorded candidate references, context, and unresolved checks in `data/review/SOURCE_CHECK_BATCH_01.md`.
+- Located: Hisn al-Muslim 1 (Bukhari/Muslim locator) for entry 1; Sunan Ibn Majah 3878 for entry 2; At-Tirmidhi waking remembrance cross-reference for entry 3; Qur'an Āl `Imrān 3:190–200` for entry 4.
+- Flagged entry 2's specific night-awakening context and entry 4's distinction between Qur'anic wording and the hadith about reciting the final verses.
+- No reference status, text-review status, audio-review status, or production eligibility was changed. All four remain pending pending exact text/variant comparison, translation review, and individual audio audition.
