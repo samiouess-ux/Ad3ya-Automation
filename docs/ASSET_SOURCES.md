@@ -51,3 +51,15 @@ imported production asset. The audio catalogue remains empty until individual
 entries and their religious references are checked. The scenes catalogue also
 remains empty until exact clips and licences are reviewed. No assets are
 downloaded or bundled by this change.
+
+## Natural-motion backgrounds: Pixabay candidate source
+
+- Source: https://pixabay.com/videos/
+- Licence summary: https://pixabay.com/service/license-summary/
+- Pixabay permits free use and adaptation without required attribution, including
+  commercial use, subject to its prohibited-use rules.
+- Do not redistribute content as a standalone stock file. Check trademarks,
+  recognizable people, privacy/publicity rights, and any additional rights.
+- For every chosen clip, retain the exact asset page URL, creator, download date,
+  licence evidence, and file checksum.
+- No Pixabay clip has yet been selected or added to the project.
