@@ -15,3 +15,9 @@
 - Added unit tests and a GitHub Actions test workflow; the first workflow run was observed as `in_progress` and has not yet been reported as passing.
 - Expanded README with project constraints and local test command.
 - No Telegram bot, secrets, renderer, publishing, or daily schedule was configured.
+
+## 2026-12-13 — Publishing metadata validation
+- Added `ad3ya/metadata.py` to reject non-9:16 dimensions, missing captions, hashtag counts other than five, duplicate/invalid hashtags, and any music flag.
+- Added unit tests for valid metadata and the main rejection cases.
+- The initial Actions run remained `in_progress` when checked; a later run for the new test commit was not returned by the connector. CI is therefore not yet confirmed passing.
+- Still no renderer, real audio/visual assets, Telegram secrets/bot, or production schedule.
