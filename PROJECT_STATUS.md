@@ -17,21 +17,22 @@ Phase 2 — initial FFmpeg rendering implementation and source/licence research.
 - Standard-library catalogue validation for attribution/source requirements, human recordings, audio integrity rules, and explicit asset reuse permission.
 - Publishing metadata validation for vertical 9:16 dimensions, exactly five unique hashtags, non-empty captions, and no music.
 - Fixed a regex escaping defect that rejected valid Arabic and Latin hashtags; added explicit Arabic/Latin hashtag tests.
+- Corrected the 9:16 ratio formula after CI exposed that the previous multiplication order rejected 1080x1920.
 - Initial FFmpeg renderer in ad3ya/render.py: loops/crops a background to 1080x1920, overlays a prepared transparent Arabic PNG, maps the supplied audio stream, and uses audio stream-copy (no audio filters, speed changes, or intentional audio trimming).
 - Renderer checks required input files, presence of source/output audio, output dimensions, and unchanged audio codec.
 - Unit tests cover renderer command construction and absence of audio processing.
 - Rendering instructions documented in docs/RENDERING.md.
 - docs/ASSET_SOURCES.md documents OpenDua, Pexels per-clip review, and Amiri font licensing candidates.
 - docs/RECITER_RESEARCH.md records reciter-by-reciter rights review and rejected sources.
-- CI checkout configured for this repository's SHA-256 Git object format via init.defaultObjectFormat before checkout; concurrency cancellation and current-main checkout on pushes are retained.
+- CI checkout configured for this repository's SHA-256 Git object format via init.defaultObjectFormat before checkout; the latest workflow log confirms checkout and Python setup now succeed.
 
 ## Not implemented / not verified
+- The latest completed CI run reached the Python tests and reported 2 failures out of 11, both from the incorrect 9:16 ratio formula. The formula has now been corrected; a fresh run is pending.
 - No real dua, reciter, audio, overlay, or licensed scene assets have been imported; catalogues remain empty.
 - Only one source-level-cleared dua reciter has been found: Muhammad Jumah via OpenDua CC BY 4.0. It covers 249 tracks/230 recitable entries but remains one voice. No second distinct dua reciter is approved.
 - Individual OpenDua tracks still require selection, download, integrity/listening checks, checksums, and catalogue entries.
 - Arabic overlay generation/shaping and visual font tests.
 - Full duration/sample-level audio comparison, Telegram delivery, deduplication, and daily scheduling.
-- The SHA-256 CI fix has been committed; its new workflow run and Python test result are still pending confirmation.
 - No production workflow, Telegram secrets/bot, or daily schedule is configured.
 
 ## Release gate
