@@ -162,3 +162,10 @@
 - Added `data/review/SOURCE_CHECK_BATCH_02.md` for entries 75–86 (12 records). Located Qur'anic references for Ayat al-Kursi and Al-Ikhlas/Al-Falaq/An-Nas, and source trails in Hisn al-Muslim and cited hadith collections for the remaining entries.
 - Recorded context/production cautions for evening wording variants, repetition counts, source-specific hadith grading attribution, and separation of Qur'anic wording from hadith virtue reports.
 - This remains preliminary source research. Exact Arabic/variant and translation review and individual recording audition remain pending for all 12. No JSON review status or production eligibility was changed.
+
+
+## 2026-12-14 — Morning/evening source review batch 03
+- Added `data/review/SOURCE_CHECK_BATCH_03.md` covering entries 87–98 (12 records), based on the corresponding Hisn al-Muslim morning/evening entries and their cited source trails.
+- Recorded repetition counts and context distinctions, including entry 96's daytime condition, entry 97's evening-only condition, and the separate morning/evening variants for entries 89–90.
+- Flagged entry 87 for exact Arabic variant comparison because the OpenDua string includes an inserted blessing phrase not present in the concise Hisn wording displayed on the consulted page.
+- All 12 remain pending exact text/variant and translation review and individual audio audition. No review JSON state or production eligibility was changed.
