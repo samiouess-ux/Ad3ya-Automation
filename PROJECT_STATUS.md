@@ -64,3 +64,9 @@ Record each actual change and test in DEVELOPMENT_LOG.md. Never report a change 
 - Added `data/review/SOURCE_CHECK_BATCH_02.md` covering OpenDua entries 75–86 (12 records). Located candidate Qur'anic references for Ayat al-Kursi and the three Quls, plus Hisn al-Muslim/Hadith source trails for the remaining adhkar.
 - Recorded key content constraints: preserve separate surah boundaries and three-times recitation for entry 76; handle morning/evening wording substitutions for entries 77, 78, 80, and 81; retain explicit source/verifier attribution for hadith gradings.
 - All 12 remain pending for exact Arabic/variant verification, translation review, and individual audio audition. No queue statuses changed; none are production eligible.
+
+
+## Morning/evening source review batch 03 (2026-12-14)
+- Added `data/review/SOURCE_CHECK_BATCH_03.md` for OpenDua entries 87–98 (12 records), with candidate Hisn al-Muslim references, repetition counts, time-of-day conditions, and editorial cautions.
+- Flagged entry 87's Arabic wording difference for exact variant comparison; entries 89–90 have distinct morning/evening wordings; entries 96–97 are daytime/evening-specific rather than generic morning/evening invocations; entry 98 has a morning-and-evening condition.
+- All 12 remain pending exact Arabic/variant review, translation review, and individual audio audition. No queue statuses changed and none are production eligible.
